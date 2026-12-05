@@ -8,6 +8,9 @@ import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
 import GlideCleanup from './GlideCleanup'
 import NeatpawStory from './NeatpawStory'
+import ThermoProcess from './ThermoProcess'
+import { thermoChapters } from './thermo-chapters'
+import './thermo.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -367,6 +370,7 @@ function projectFromHash() {
   if (typeof window === 'undefined') return null
   if (window.location.hash === '#project-01') return 1
   if (window.location.hash === '#project-02') return 2
+  if (window.location.hash === '#project-04') return 4
   return null
 }
 
@@ -603,7 +607,7 @@ function ProjectCard({ project, index, onOpen }) {
       <div className="projectCard__visual">
         <img src={project.cardImage ?? project.image} alt={`${project.title} 项目图`} width="1600" height="900" loading={index > 3 ? 'lazy' : 'eager'} />
         <span className="projectCard__index">{String(index + 1).padStart(2, '0')}</span>
-        <span className="projectCard__view">{index < 3 ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
+        <span className="projectCard__view">{index < 4 ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
       </div>
       <div className="projectCard__body">
         <div className="projectCard__heading">
@@ -1115,18 +1119,15 @@ function IgnifierProject({ onBack }) {
   )
 }
 
-function GlideProject({ onBack }) {
-  const storyRef = useRef(null)
+function DetailScrollStory({ storyRef, id, number, name, chapters, preloadAdjacent = false }) {
   const ringRef = useRef(null)
   const percentRef = useRef(null)
   const activeRef = useRef(0)
   const [activeChapter, setActiveChapter] = useState(0)
-  const [headReady, setHeadReady] = useState(false)
-  const handleHeadReady = useCallback(() => setHeadReady(true), [])
 
   useGSAP(() => {
     const update = (progress) => {
-      const index = Math.min(glideChapters.length - 1, Math.floor(progress * glideChapters.length))
+      const index = Math.min(chapters.length - 1, Math.floor(progress * chapters.length))
       if (ringRef.current) ringRef.current.style.setProperty('--story-progress', `${Math.round(progress * 100)}%`)
       if (percentRef.current) percentRef.current.textContent = `${Math.round(progress * 100)}%`
       if (index !== activeRef.current) {
@@ -1141,11 +1142,56 @@ function GlideProject({ onBack }) {
       scrub: true,
       onUpdate: (self) => update(self.progress),
     })
-    update(0)
+    update(trigger.progress)
     return () => trigger.kill()
   }, { scope: storyRef })
 
-  const chapter = glideChapters[activeChapter]
+  useEffect(() => {
+    if (!preloadAdjacent) return
+    for (const index of [activeChapter + 1, activeChapter - 1]) {
+      for (const src of chapters[index]?.images ?? []) {
+        const image = new Image()
+        image.fetchPriority = 'low'
+        image.src = src
+      }
+    }
+  }, [activeChapter, chapters, preloadAdjacent])
+
+  const chapter = chapters[activeChapter]
+  const counter = `${String(activeChapter + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`
+
+  return (
+    <section className="glideStory" id={id} ref={storyRef}>
+      <div className="glideStory__sticky">
+        <aside className="glideStory__meta">
+          <span>PROJECT {number}</span>
+          <strong>{name}</strong>
+          <em>{counter}</em>
+          <h2>{chapter.title}</h2>
+          <p>{chapter.english}</p>
+        </aside>
+        <div className={`glideStory__media${chapter.images.length > 1 ? ' is-double' : ''}`}>
+          {chapter.images.map((src) => <img key={src} src={src} alt={`${chapter.title}设计展示`} width="1800" height="1013" />)}
+        </div>
+        <div className="glideStory__caption" key={chapter.title}>
+          <span>{chapter.english}</span>
+          <p>{chapter.summary}</p>
+          <div>{chapter.tags.map((tag) => <i key={tag}>{tag}</i>)}</div>
+        </div>
+        <div className="storyRing" ref={ringRef}>
+          <span ref={percentRef}>0%</span>
+          <small>SCROLL STORY</small>
+        </div>
+        <span className="glideStory__counter">{counter}</span>
+      </div>
+    </section>
+  )
+}
+
+function GlideProject({ onBack }) {
+  const storyRef = useRef(null)
+  const [headReady, setHeadReady] = useState(false)
+  const handleHeadReady = useCallback(() => setHeadReady(true), [])
 
   return (
     <main className="detailPage detailPage--glide">
@@ -1164,30 +1210,35 @@ function GlideProject({ onBack }) {
           storyRef.current?.scrollIntoView()
         }}>SCROLL TO STORY ↓</a>
       </section>
-      <section className="glideStory" id="glide-story" ref={storyRef}>
-        <div className="glideStory__sticky">
-          <aside className="glideStory__meta">
-            <span>PROJECT 02</span>
-            <strong>GLIDE-轻伴</strong>
-            <em>{String(activeChapter + 1).padStart(2, '0')} / {String(glideChapters.length).padStart(2, '0')}</em>
-            <h2>{chapter.title}</h2>
-            <p>{chapter.english}</p>
-          </aside>
-          <div className={`glideStory__media${chapter.images.length > 1 ? ' is-double' : ''}`}>
-            {chapter.images.map((src) => <img key={src} src={src} alt={`${chapter.title}设计展示`} width="1800" height="1013" />)}
-          </div>
-          <div className="glideStory__caption" key={chapter.title}>
-            <span>{chapter.english}</span>
-            <p>{chapter.summary}</p>
-            <div>{chapter.tags.map((tag) => <i key={tag}>{tag}</i>)}</div>
-          </div>
-          <div className="storyRing" ref={ringRef}>
-            <span ref={percentRef}>0%</span>
-            <small>SCROLL STORY</small>
-          </div>
-          <span className="glideStory__counter">{String(activeChapter + 1).padStart(2, '0')} / {String(glideChapters.length).padStart(2, '0')}</span>
+      <DetailScrollStory storyRef={storyRef} id="glide-story" number="02" name="GLIDE-轻伴" chapters={glideChapters} />
+    </main>
+  )
+}
+
+function ThermoProject({ onBack }) {
+  const storyRef = useRef(null)
+  const project = projects[3]
+
+  return (
+    <main className="detailPage detailPage--thermo">
+      <DetailHeader number={4} onBack={onBack} />
+      <section className="glideHero">
+        <div className="glideHero__product">
+          <img src={project.image} alt="THERMO FLEX 多形态筋膜枪与配件" width="1600" height="900" fetchPriority="high" />
         </div>
+        <div className="glideHero__copy">
+          <span>PROJECT 04</span>
+          <h1>{project.title}</h1>
+          <p>{project.type}</p>
+          <strong>PORTABLE HEATED MASSAGE GUN</strong>
+        </div>
+        <a href="#thermo-story" onClick={(event) => {
+          event.preventDefault()
+          storyRef.current?.scrollIntoView()
+        }}>SCROLL TO STORY ↓</a>
       </section>
+      <DetailScrollStory storyRef={storyRef} id="thermo-story" number="04" name={project.title} chapters={thermoChapters} preloadAdjacent />
+      <ThermoProcess />
     </main>
   )
 }
@@ -1251,7 +1302,7 @@ export default function Home() {
   }, [])
 
   const openProject = useCallback((project, index, opener) => {
-    if (index < 2) {
+    if (index < 2 || index === 3) {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       window.history.pushState({}, '', `#project-0${index + 1}`)
@@ -1285,6 +1336,7 @@ export default function Home() {
 
   if (activeProject === 1) return <><IgnifierProject onBack={backToWorks} /><CustomCursor /></>
   if (activeProject === 2) return <><GlideProject onBack={backToWorks} /><CustomCursor /></>
+  if (activeProject === 4) return <><ThermoProject onBack={backToWorks} /><CustomCursor /></>
 
   return (
     <>
