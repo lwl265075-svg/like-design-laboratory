@@ -7,10 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
 import GlideCleanup from './GlideCleanup'
-import NeatpawStory from './NeatpawStory'
-import ThermoProcess from './ThermoProcess'
-import { thermoChapters } from './thermo-chapters'
-import './thermo.css'
+import ProjectPortfolio, { projectPortfolios } from './ProjectPortfolio'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -625,7 +622,8 @@ function ProjectModal({ selection, onClose }) {
   const modalRef = useRef(null)
   const scrollerRef = useRef(null)
   const { project, index } = selection
-  const hasStory = index === 2
+  const portfolio = projectPortfolios[index]
+  const hasStory = Boolean(portfolio)
 
   useEffect(() => {
     const handleKeyDown = (event) => event.key === 'Escape' && onClose()
@@ -692,9 +690,9 @@ function ProjectModal({ selection, onClose }) {
       {hasStory ? (
         <article className="projectModal__panel projectModal__panel--neatpaw">
           {closeButton}
-          <div className="neatpawScroll" ref={scrollerRef} tabIndex={0} role="region" aria-label="NEATPAW 作品集">
-            <section className="neatpawCover">{cover}</section>
-            <NeatpawStory />
+          <div className="neatpawScroll" ref={scrollerRef} tabIndex={0} role="region" aria-label={`${project.title} 作品集`}>
+            <section className={index === 3 ? 'neatpawCover neatpawCover--thermo' : 'neatpawCover'}>{cover}</section>
+            <ProjectPortfolio portfolio={portfolio} />
           </div>
         </article>
       ) : (
@@ -1119,7 +1117,7 @@ function IgnifierProject({ onBack }) {
   )
 }
 
-function DetailScrollStory({ storyRef, id, number, name, chapters, preloadAdjacent = false }) {
+function DetailScrollStory({ storyRef, id, number, name, chapters }) {
   const ringRef = useRef(null)
   const percentRef = useRef(null)
   const activeRef = useRef(0)
@@ -1145,17 +1143,6 @@ function DetailScrollStory({ storyRef, id, number, name, chapters, preloadAdjace
     update(trigger.progress)
     return () => trigger.kill()
   }, { scope: storyRef })
-
-  useEffect(() => {
-    if (!preloadAdjacent) return
-    for (const index of [activeChapter + 1, activeChapter - 1]) {
-      for (const src of chapters[index]?.images ?? []) {
-        const image = new Image()
-        image.fetchPriority = 'low'
-        image.src = src
-      }
-    }
-  }, [activeChapter, chapters, preloadAdjacent])
 
   const chapter = chapters[activeChapter]
   const counter = `${String(activeChapter + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`
@@ -1215,35 +1202,7 @@ function GlideProject({ onBack }) {
   )
 }
 
-function ThermoProject({ onBack }) {
-  const storyRef = useRef(null)
-  const project = projects[3]
-
-  return (
-    <main className="detailPage detailPage--thermo">
-      <DetailHeader number={4} onBack={onBack} />
-      <section className="glideHero">
-        <div className="glideHero__product">
-          <img src={project.image} alt="THERMO FLEX 多形态筋膜枪与配件" width="1600" height="900" fetchPriority="high" />
-        </div>
-        <div className="glideHero__copy">
-          <span>PROJECT 04</span>
-          <h1>{project.title}</h1>
-          <p>{project.type}</p>
-          <strong>PORTABLE HEATED MASSAGE GUN</strong>
-        </div>
-        <a href="#thermo-story" onClick={(event) => {
-          event.preventDefault()
-          storyRef.current?.scrollIntoView()
-        }}>SCROLL TO STORY ↓</a>
-      </section>
-      <DetailScrollStory storyRef={storyRef} id="thermo-story" number="04" name={project.title} chapters={thermoChapters} preloadAdjacent />
-      <ThermoProcess />
-    </main>
-  )
-}
-
-function HomePage({ introComplete, onIntroComplete, onOpenProject, isNeatpawOpen }) {
+function HomePage({ introComplete, onIntroComplete, onOpenProject, isPortfolioOpen }) {
   const homeRef = useRef(null)
 
   useGSAP(() => {
@@ -1265,7 +1224,7 @@ function HomePage({ introComplete, onIntroComplete, onOpenProject, isNeatpawOpen
   return (
     <>
       {!introComplete && <BrandIntro onComplete={onIntroComplete} />}
-      <main className="siteShell" ref={homeRef} aria-hidden={!introComplete || isNeatpawOpen} inert={isNeatpawOpen}>
+      <main className="siteShell" ref={homeRef} aria-hidden={!introComplete || isPortfolioOpen} inert={isPortfolioOpen}>
         <a className="skipLink" href="#projects">跳到精选项目</a>
         <Header />
         <HeroCarousel isReady={introComplete} />
@@ -1286,15 +1245,17 @@ export default function Home() {
   const [introComplete, setIntroComplete] = useState(Boolean(initialProject))
   const [activeProject, setActiveProject] = useState(initialProject)
   const [selection, setSelection] = useState(null)
-  const neatpawOpenerRef = useRef(null)
+  const portfolioOpenerRef = useRef(null)
+  const modalSelection = activeProject === 4 ? { project: projects[3], index: 3 } : selection
 
   useEffect(() => {
     const handleHash = () => {
       const project = projectFromHash()
       setActiveProject(project)
       if (project) {
+        setSelection(null)
         setIntroComplete(true)
-        window.scrollTo(0, 0)
+        if (project !== 4) window.scrollTo(0, 0)
       }
     }
     window.addEventListener('hashchange', handleHash)
@@ -1302,7 +1263,7 @@ export default function Home() {
   }, [])
 
   const openProject = useCallback((project, index, opener) => {
-    if (index < 2 || index === 3) {
+    if (index < 2) {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       window.history.pushState({}, '', `#project-0${index + 1}`)
@@ -1310,15 +1271,23 @@ export default function Home() {
       setIntroComplete(true)
       return
     }
-    if (index === 2) neatpawOpenerRef.current = opener
+    if (projectPortfolios[index]) portfolioOpenerRef.current = opener
     setSelection({ project, index })
   }, [])
 
   const closeModal = useCallback(() => {
     setSelection(null)
-    if (neatpawOpenerRef.current) {
-      const opener = neatpawOpenerRef.current
-      neatpawOpenerRef.current = null
+    if (window.location.hash === '#project-04') {
+      window.history.replaceState({}, '', '#projects')
+      setActiveProject(null)
+      requestAnimationFrame(() => {
+        const opener = document.querySelectorAll('.projectCard__hit')[3]
+        opener?.closest('.projectCard')?.scrollIntoView({ block: 'center', behavior: 'instant' })
+        opener?.focus({ preventScroll: true })
+      })
+    } else if (portfolioOpenerRef.current) {
+      const opener = portfolioOpenerRef.current
+      portfolioOpenerRef.current = null
       requestAnimationFrame(() => opener.focus({ preventScroll: true }))
     }
   }, [])
@@ -1336,7 +1305,6 @@ export default function Home() {
 
   if (activeProject === 1) return <><IgnifierProject onBack={backToWorks} /><CustomCursor /></>
   if (activeProject === 2) return <><GlideProject onBack={backToWorks} /><CustomCursor /></>
-  if (activeProject === 4) return <><ThermoProject onBack={backToWorks} /><CustomCursor /></>
 
   return (
     <>
@@ -1344,9 +1312,9 @@ export default function Home() {
         introComplete={introComplete}
         onIntroComplete={() => setIntroComplete(true)}
         onOpenProject={openProject}
-        isNeatpawOpen={selection?.index === 2}
+        isPortfolioOpen={Boolean(projectPortfolios[modalSelection?.index])}
       />
-      {selection && <ProjectModal selection={selection} onClose={closeModal} />}
+      {modalSelection && <ProjectModal key={modalSelection.index} selection={modalSelection} onClose={closeModal} />}
     </>
   )
 }

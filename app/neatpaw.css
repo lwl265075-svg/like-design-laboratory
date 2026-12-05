@@ -131,7 +131,6 @@
 }
 
 .neatpawProcess__photo {
-  aspect-ratio: 1706 / 1279;
   margin: 0;
 }
 
@@ -150,6 +149,14 @@
   .neatpawCover .projectModal__media img {
     object-fit: cover;
   }
+}
+
+.neatpawCover--thermo .projectModal__media {
+  background: #d1d1d1;
+}
+
+.neatpawCover--thermo .projectModal__media img {
+  object-fit: contain;
 }
 
 @media (max-width: 1000px) {

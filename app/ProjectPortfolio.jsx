@@ -3,8 +3,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import './neatpaw.css'
 
-const assetPath = '/project-03'
-const portfolioPages = [
+const neatpawPages = [
   'NEATPAW 宠物指甲护理系统',
   '宠物指甲护理问题与初期设计推演',
   '猫与直立状态的 NEATPAW',
@@ -16,7 +15,7 @@ const portfolioPages = [
   '产品形态与局部细节',
   'NEATPAW 展览现场',
 ]
-const processPhotos = [
+const neatpawPhotos = [
   '工作室内的团队协作',
   '围绕电脑讨论设计方案',
   '操作笔记本电脑检查设计细节',
@@ -25,8 +24,46 @@ const processPhotos = [
   '团队在展板前交流',
 ]
 
-export default function NeatpawStory() {
+export const projectPortfolios = {
+  2: {
+    assetPath: '/project-03',
+    pageDirectory: 'pages',
+    pages: neatpawPages,
+    photos: neatpawPhotos,
+    photoWidth: 1706,
+    photoHeight: 1279,
+  },
+  3: {
+    assetPath: '/project-04',
+    pageDirectory: 'story',
+    pages: [
+      'THERMO FLEX 多形态热敷便携筋膜枪',
+      '运动后放松场景与产品痛点',
+      '筋膜枪竞品对比',
+      '设计意向与方案草图',
+      '机身形态与按摩头组合',
+      '产品设计说明',
+      '转折结构与可替换部件',
+      '功能分区与使用分镜',
+      '产品结构爆炸图',
+      '圆筒包装与配件收纳',
+    ],
+    photos: [
+      '团队在工作台旁讨论',
+      '团队围绕电脑查看设计方案',
+      '工作室里的设计讲解',
+      '团队在便签墙旁交流',
+      '工作台上的产品原型',
+    ],
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
+}
+
+export default function ProjectPortfolio({ portfolio }) {
   const processRef = useRef(null)
+  const { assetPath, pageDirectory, pages, photos, photoWidth, photoHeight } = portfolio
+  const pagePath = `${assetPath}/${pageDirectory}`
 
   useGSAP(() => {
     const media = gsap.matchMedia()
@@ -54,21 +91,21 @@ export default function NeatpawStory() {
 
   return (
     <>
-      {portfolioPages.map((description, index) => (
+      {pages.map((description, index) => (
         <figure className="neatpawPage" key={description}>
           <picture className="neatpawPage__visual">
-            <source media="(max-width: 760px)" srcSet={`${assetPath}/pages/${index + 1}-small.webp`} />
-            <img src={`${assetPath}/pages/${index + 1}.webp`} alt={description} width="2880" height="1620" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+            <source media="(max-width: 760px)" srcSet={`${pagePath}/${index + 1}-small.webp`} />
+            <img src={`${pagePath}/${index + 1}.webp`} alt={description} width="2880" height="1620" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
           </picture>
-          <figcaption className="neatpawPage__number">{String(index + 1).padStart(2, '0')} / {portfolioPages.length}</figcaption>
+          <figcaption className="neatpawPage__number">{String(index + 1).padStart(2, '0')} / {pages.length}</figcaption>
         </figure>
       ))}
       <section className="neatpawProcess" ref={processRef} aria-labelledby="neatpaw-process-title">
         <h3 id="neatpaw-process-title">设计过程剪影</h3>
         <div className="neatpawProcess__grid">
-          {processPhotos.map((description, index) => (
-            <figure className="neatpawProcess__photo" key={description}>
-              <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width="1706" height="1279" loading="lazy" decoding="async" />
+          {photos.map((description, index) => (
+            <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${photoWidth} / ${photoHeight}` }}>
+              <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width={photoWidth} height={photoHeight} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>
