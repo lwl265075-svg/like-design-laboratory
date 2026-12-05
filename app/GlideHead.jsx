@@ -21,7 +21,7 @@ function wrapFrame(frame) {
   return (frame + lookFrames) % lookFrames
 }
 
-export default function GlideHead() {
+export default function GlideHead({ onReady }) {
   const stageRef = useRef(null)
   const canvasRef = useRef(null)
 
@@ -32,12 +32,17 @@ export default function GlideHead() {
     const context = canvas.getContext('2d', { alpha: false })
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
-    if (!context || reducedMotion.matches) return
+    if (reducedMotion.matches) {
+      onReady()
+      return
+    }
+    if (!context) return
 
     let active = true
     let frameId = 0
     let introStart
     let introDone = false
+    let hasSignaledReady = false
     let introSheet
     let lookSheet
     let lastSheet
@@ -45,6 +50,12 @@ export default function GlideHead() {
     let target = frontPosition
     let current = frontPosition
     let previousTime = 0
+
+    function signalReady() {
+      if (hasSignaledReady || !introDone || (tracksPointer && !lookSheet)) return
+      hasSignaledReady = true
+      onReady()
+    }
 
     function draw(sheet, frame) {
       if (sheet === lastSheet && frame === lastFrame) return
@@ -71,6 +82,7 @@ export default function GlideHead() {
         }
         introDone = true
         introSheet = null
+        signalReady()
       }
 
       if (target === frontPosition) {
@@ -132,7 +144,10 @@ export default function GlideHead() {
       loadImage('look', 'low').then((frames) => {
         if (!active) return
         lookSheet = frames
-        if (introDone) scheduleFrame()
+        if (introDone) {
+          signalReady()
+          scheduleFrame()
+        }
       }).catch(() => {})
     }
 
@@ -146,7 +161,7 @@ export default function GlideHead() {
         window.removeEventListener('blur', resetPointer)
       }
     }
-  }, [])
+  }, [onReady])
 
   return (
     <div className="glideHero__product" ref={stageRef}>

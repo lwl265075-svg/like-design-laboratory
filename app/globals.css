@@ -1630,10 +1630,11 @@ a:focus-visible,
 }
 
 .glideHero {
+  --glide-header-height: 64px;
   position: relative;
   height: 100svh;
   min-height: 680px;
-  padding-top: 64px;
+  padding-top: var(--glide-header-height);
   overflow: hidden;
   background: #d4d4d4;
 }
@@ -1663,8 +1664,8 @@ a:focus-visible,
 .glideHero__copy {
   position: absolute;
   z-index: 2;
-  top: 20%;
-  left: var(--page-x);
+  top: calc(var(--glide-header-height) + 26px);
+  left: max(16px, calc(var(--page-x) - 8px));
 }
 
 .glideHero__copy > span {
@@ -1676,11 +1677,11 @@ a:focus-visible,
 }
 
 .glideHero__copy h1 {
-  margin: 14px 0 5px;
-  font-size: clamp(42px, 5vw, 78px);
+  margin: 9px 0 8px;
+  font-size: 37px;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: 0;
 }
 
 .glideHero__copy p {
@@ -2295,8 +2296,8 @@ a:focus-visible,
   }
 
   .glideHero {
+    --glide-header-height: 56px;
     min-height: 650px;
-    padding-top: 56px;
   }
 
   .glideHero__product {
@@ -2304,11 +2305,11 @@ a:focus-visible,
   }
 
   .glideHero__copy {
-    top: 110px;
+    top: calc(var(--glide-header-height) + 18px);
   }
 
   .glideHero__copy h1 {
-    font-size: 45px;
+    font-size: 23px;
   }
 
   .glideStory {

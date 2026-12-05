@@ -6,6 +6,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
+import GlideCleanup from './GlideCleanup'
 import NeatpawStory from './NeatpawStory'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -1120,6 +1121,8 @@ function GlideProject({ onBack }) {
   const percentRef = useRef(null)
   const activeRef = useRef(0)
   const [activeChapter, setActiveChapter] = useState(0)
+  const [headReady, setHeadReady] = useState(false)
+  const handleHeadReady = useCallback(() => setHeadReady(true), [])
 
   useGSAP(() => {
     const update = (progress) => {
@@ -1148,13 +1151,14 @@ function GlideProject({ onBack }) {
     <main className="detailPage detailPage--glide">
       <DetailHeader number={2} onBack={onBack} />
       <section className="glideHero">
-        <GlideHead />
+        <GlideHead onReady={handleHeadReady} />
         <div className="glideHero__copy">
           <span>PROJECT 02</span>
           <h1>GLIDE 轻伴</h1>
           <p>轻陪伴式扫拖机器人设计</p>
           <strong>LIGHT COMPANION CLEANING ROBOT</strong>
         </div>
+        {headReady && <GlideCleanup />}
         <a href="#glide-story" onClick={(event) => {
           event.preventDefault()
           storyRef.current?.scrollIntoView()
