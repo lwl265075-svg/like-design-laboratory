@@ -6,6 +6,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
+import NeatpawStory from './NeatpawStory'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -594,14 +595,14 @@ function ScrollDock({ isReady }) {
 }
 
 function ProjectCard({ project, index, onOpen }) {
-  const open = () => onOpen(project, index)
+  const open = (event) => onOpen(project, index, event.currentTarget)
   return (
     <article className="projectCard js-project-card">
       <button className="projectCard__hit" type="button" onClick={open} aria-label={`查看 ${project.title} 项目`} />
       <div className="projectCard__visual">
         <img src={project.cardImage ?? project.image} alt={`${project.title} 项目图`} width="1600" height="900" loading={index > 3 ? 'lazy' : 'eager'} />
         <span className="projectCard__index">{String(index + 1).padStart(2, '0')}</span>
-        <span className="projectCard__view">{index < 2 ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
+        <span className="projectCard__view">{index < 3 ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
       </div>
       <div className="projectCard__body">
         <div className="projectCard__heading">
@@ -617,7 +618,9 @@ function ProjectCard({ project, index, onOpen }) {
 
 function ProjectModal({ selection, onClose }) {
   const modalRef = useRef(null)
+  const scrollerRef = useRef(null)
   const { project, index } = selection
+  const hasStory = index === 2
 
   useEffect(() => {
     const handleKeyDown = (event) => event.key === 'Escape' && onClose()
@@ -630,25 +633,71 @@ function ProjectModal({ selection, onClose }) {
   }, [onClose])
 
   useGSAP(() => {
+    if (hasStory && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.timeline({ defaults: { ease: 'power4.out' } })
       .fromTo('.projectModal__backdrop', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 })
       .fromTo('.projectModal__panel', { yPercent: 100 }, { yPercent: 0, duration: 0.72 }, '-=0.16')
   }, { scope: modalRef })
 
+  const cover = (
+    <>
+      <div className="projectModal__media"><img src={project.image} alt={`${project.title} 项目主视觉`} width="1600" height="900" /></div>
+      <div className="projectModal__content">
+        <span>PROJECT {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+        <p>{project.type}</p>
+        <h2 id="project-modal-title">{project.title}</h2>
+        <div className="tagList">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <p className="projectModal__detail">{project.detail}</p>
+        {hasStory && (
+          <button className="neatpawCover__view" type="button" onClick={() => {
+            const scroller = scrollerRef.current
+            const firstPage = scroller.querySelector('.neatpawPage')
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            scroller.focus({ preventScroll: true })
+            scroller.scrollTo({ top: firstPage.offsetTop, behavior: reduceMotion ? 'instant' : 'smooth' })
+          }}>
+            查看作品集 <span aria-hidden="true">↓</span>
+          </button>
+        )}
+      </div>
+    </>
+  )
+
+  const closeButton = (
+    <button className="projectModal__close" type="button" onClick={onClose} autoFocus>CLOSE <span aria-hidden="true">×</span></button>
+  )
+
+  const keepStoryFocus = (event) => {
+    if (event.key !== 'Tab') return
+    const controls = modalRef.current.querySelectorAll('.projectModal__close, .neatpawScroll, .neatpawCover__view')
+    const first = controls[0]
+    const last = controls[controls.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
   return (
-    <div className="projectModal" ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-      <button className="projectModal__backdrop" type="button" aria-label="关闭项目" onClick={onClose} />
-      <article className="projectModal__panel">
-        <button className="projectModal__close" type="button" onClick={onClose} autoFocus>CLOSE <span>×</span></button>
-        <div className="projectModal__media"><img src={project.image} alt={`${project.title} 项目主视觉`} width="1600" height="900" /></div>
-        <div className="projectModal__content">
-          <span>PROJECT {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
-          <p>{project.type}</p>
-          <h2 id="project-modal-title">{project.title}</h2>
-          <div className="tagList">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-          <p className="projectModal__detail">{project.detail}</p>
-        </div>
-      </article>
+    <div className="projectModal" ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onKeyDown={hasStory ? keepStoryFocus : undefined}>
+      <button className="projectModal__backdrop" type="button" aria-label="关闭项目" onClick={onClose} tabIndex={hasStory ? -1 : undefined} />
+      {hasStory ? (
+        <article className="projectModal__panel projectModal__panel--neatpaw">
+          {closeButton}
+          <div className="neatpawScroll" ref={scrollerRef} tabIndex={0} role="region" aria-label="NEATPAW 作品集">
+            <section className="neatpawCover">{cover}</section>
+            <NeatpawStory />
+          </div>
+        </article>
+      ) : (
+        <article className="projectModal__panel">
+          {closeButton}
+          {cover}
+        </article>
+      )}
     </div>
   )
 }
@@ -1139,7 +1188,7 @@ function GlideProject({ onBack }) {
   )
 }
 
-function HomePage({ introComplete, onIntroComplete, onOpenProject }) {
+function HomePage({ introComplete, onIntroComplete, onOpenProject, isNeatpawOpen }) {
   const homeRef = useRef(null)
 
   useGSAP(() => {
@@ -1161,7 +1210,7 @@ function HomePage({ introComplete, onIntroComplete, onOpenProject }) {
   return (
     <>
       {!introComplete && <BrandIntro onComplete={onIntroComplete} />}
-      <main className="siteShell" ref={homeRef} aria-hidden={!introComplete}>
+      <main className="siteShell" ref={homeRef} aria-hidden={!introComplete || isNeatpawOpen} inert={isNeatpawOpen}>
         <a className="skipLink" href="#projects">跳到精选项目</a>
         <Header />
         <HeroCarousel isReady={introComplete} />
@@ -1182,6 +1231,7 @@ export default function Home() {
   const [introComplete, setIntroComplete] = useState(Boolean(initialProject))
   const [activeProject, setActiveProject] = useState(initialProject)
   const [selection, setSelection] = useState(null)
+  const neatpawOpenerRef = useRef(null)
 
   useEffect(() => {
     const handleHash = () => {
@@ -1196,7 +1246,7 @@ export default function Home() {
     return () => window.removeEventListener('hashchange', handleHash)
   }, [])
 
-  const openProject = useCallback((project, index) => {
+  const openProject = useCallback((project, index, opener) => {
     if (index < 2) {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
@@ -1205,7 +1255,17 @@ export default function Home() {
       setIntroComplete(true)
       return
     }
+    if (index === 2) neatpawOpenerRef.current = opener
     setSelection({ project, index })
+  }, [])
+
+  const closeModal = useCallback(() => {
+    setSelection(null)
+    if (neatpawOpenerRef.current) {
+      const opener = neatpawOpenerRef.current
+      neatpawOpenerRef.current = null
+      requestAnimationFrame(() => opener.focus({ preventScroll: true }))
+    }
   }, [])
 
   const backToWorks = useCallback(() => {
@@ -1228,8 +1288,9 @@ export default function Home() {
         introComplete={introComplete}
         onIntroComplete={() => setIntroComplete(true)}
         onOpenProject={openProject}
+        isNeatpawOpen={selection?.index === 2}
       />
-      {selection && <ProjectModal selection={selection} onClose={() => setSelection(null)} />}
+      {selection && <ProjectModal selection={selection} onClose={closeModal} />}
     </>
   )
 }

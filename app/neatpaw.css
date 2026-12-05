@@ -1,0 +1,219 @@
+.projectModal__panel.projectModal__panel--neatpaw {
+  display: block;
+  height: 84dvh;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+.projectModal__panel--neatpaw .projectModal__close {
+  top: 8px;
+  right: max(12px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding-inline: 12px;
+  background: #efefec;
+}
+
+.neatpawScroll {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: thin;
+}
+
+.neatpawScroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.neatpawCover,
+.neatpawPage,
+.neatpawProcess {
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.neatpawCover {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.neatpawCover .projectModal__media {
+  position: relative;
+  min-height: 0;
+  background: #d8d8d8;
+}
+
+.neatpawCover .projectModal__media img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+
+.neatpawCover .projectModal__content {
+  min-width: 0;
+  padding-block: 54px 38px;
+}
+
+.neatpawCover .projectModal__content h2 {
+  font-size: 58px;
+  letter-spacing: 0;
+}
+
+.neatpawCover__view {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 18px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0;
+  border-bottom: 1px solid #b47815;
+  background: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.neatpawPage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 22px;
+  justify-items: center;
+  gap: 8px;
+  height: 100%;
+  margin: 0;
+  padding: 54px var(--page-x) 12px;
+  background: #efefec;
+}
+
+.neatpawPage__visual {
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+
+.neatpawPage__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.neatpawPage__number {
+  align-self: center;
+  color: #585853;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.neatpawProcess {
+  padding: 74px var(--page-x) max(72px, env(safe-area-inset-bottom));
+  color: #24231f;
+  background: #ece9e1;
+}
+
+.neatpawProcess h3 {
+  max-width: 1350px;
+  margin: 0 auto 28px;
+  padding-top: 18px;
+  border-top: 1px solid #a7a398;
+  font-size: 37px;
+  font-weight: 400;
+}
+
+.neatpawProcess__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 42px clamp(24px, 5vw, 82px);
+  max-width: 1350px;
+  margin-inline: auto;
+  padding-bottom: 48px;
+}
+
+.neatpawProcess__photo {
+  aspect-ratio: 1706 / 1279;
+  margin: 0;
+}
+
+.neatpawProcess__photo:nth-child(even) {
+  margin-top: 48px;
+  margin-bottom: -48px;
+}
+
+.neatpawProcess__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1050px) and (min-aspect-ratio: 8/5) {
+  .neatpawCover .projectModal__media img {
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 1000px) {
+  .neatpawCover .projectModal__content {
+    padding-inline: 30px;
+  }
+
+  .neatpawCover .projectModal__content h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .projectModal__panel.projectModal__panel--neatpaw {
+    height: 94dvh;
+  }
+
+  .neatpawCover {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(190px, 40dvh) auto;
+  }
+
+  .neatpawCover .projectModal__media {
+    margin-top: 50px;
+  }
+
+  .neatpawCover .projectModal__content {
+    justify-content: flex-start;
+    padding: 28px 20px 34px;
+  }
+
+  .neatpawCover .projectModal__content h2 {
+    font-size: 40px;
+  }
+
+  .neatpawPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-inline: 8px;
+  }
+
+  .neatpawPage__visual img {
+    height: auto;
+    max-height: calc(94dvh - 112px);
+  }
+
+  .neatpawProcess h3 {
+    font-size: 28px;
+  }
+
+  .neatpawProcess__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-bottom: 0;
+  }
+
+  .neatpawProcess__photo:nth-child(even) {
+    margin: 0 0 0 12px;
+  }
+
+  .neatpawProcess__photo:nth-child(odd) {
+    margin-right: 12px;
+  }
+}
