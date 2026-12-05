@@ -1635,20 +1635,29 @@ a:focus-visible,
   min-height: 680px;
   padding-top: 64px;
   overflow: hidden;
-  background: #d7dde4;
+  background: #d4d4d4;
 }
 
-.glideHero > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.glideHero__product {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: min(72%, 1000px, 126svh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
 }
 
-.glideHero::after {
+.glideHero__product img,
+.glideHero__product canvas {
   position: absolute;
   inset: 0;
-  content: "";
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 46%);
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glideHero__product canvas:not(.is-ready) {
+  visibility: hidden;
 }
 
 .glideHero__copy {
@@ -2290,8 +2299,8 @@ a:focus-visible,
     padding-top: 56px;
   }
 
-  .glideHero > img {
-    object-position: center;
+  .glideHero__product {
+    width: 100%;
   }
 
   .glideHero__copy {

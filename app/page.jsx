@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SketchArchive from './SketchArchive'
+import GlideHead from './GlideHead'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -1098,14 +1099,17 @@ function GlideProject({ onBack }) {
     <main className="detailPage detailPage--glide">
       <DetailHeader number={2} onBack={onBack} />
       <section className="glideHero">
-        <img src="/project-02/story/page-1.webp" alt="GLIDE 轻伴扫拖机器人项目主视觉" width="1800" height="1013" />
+        <GlideHead />
         <div className="glideHero__copy">
           <span>PROJECT 02</span>
           <h1>GLIDE 轻伴</h1>
           <p>轻陪伴式扫拖机器人设计</p>
           <strong>LIGHT COMPANION CLEANING ROBOT</strong>
         </div>
-        <a href="#glide-story">SCROLL TO STORY ↓</a>
+        <a href="#glide-story" onClick={(event) => {
+          event.preventDefault()
+          storyRef.current?.scrollIntoView()
+        }}>SCROLL TO STORY ↓</a>
       </section>
       <section className="glideStory" id="glide-story" ref={storyRef}>
         <div className="glideStory__sticky">
