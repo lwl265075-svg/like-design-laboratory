@@ -80,6 +80,33 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  5: {
+    assetPath: '/project-06',
+    pageDirectory: 'pages',
+    pages: [
+      'FOLDSTEAM 模块化折叠便携熨斗',
+      '设计定位、灵感与形态草图',
+      '手持熨斗的蒸汽护理场景',
+      '蒸汽喷出效果',
+      '机身与展开手柄侧视图',
+      '蒸汽方向与功能分析',
+      '模块拆分与折叠状态',
+      '机身细节与结构展示',
+      '衣物平铺熨烫场景',
+      '产品收纳盒与配件',
+      '旅行行李中的收纳场景',
+    ],
+    photos: [
+      '在工作室展板上整理设计材料',
+      '工作台与墙面的设计推演记录',
+      '团队围绕工作台讨论方案',
+      '团队用电脑推进设计',
+      '团队查看屏幕上的设计方案',
+      '工作室里的草图与设计展板',
+    ],
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
