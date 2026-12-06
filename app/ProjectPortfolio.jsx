@@ -150,6 +150,30 @@ export const projectPortfolios = {
       '卧室里的夜间使用场景',
     ],
   },
+  8: {
+    assetPath: '/project-09',
+    pageDirectory: 'pages',
+    pages: [
+      'POWSPUY 线机一体式户外电源',
+      '户外用电的场景调研与需求分析',
+      '户外电源的形态草图与设计推演',
+      '从草地上的电源为露营桌供电',
+      '傍晚草地上的电源与伸展的照明灯',
+      '越野车旁的户外电源',
+      '产品正反面与展开的部件',
+      '产品细节与模块展示',
+    ],
+    photos: [
+      '团队围绕工作台讨论设计',
+      '从上方拍摄的设计工作室',
+      '团队在工作室一角交流',
+      '团队在电脑上查看设计方案',
+      '工作台上的电脑与设计资料',
+      '透过工作室的木架看团队协作',
+    ],
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {

@@ -168,7 +168,7 @@
 }
 
 @media (1000px < width <= 1280px) {
-  .neatpawCover[data-project="7"] .projectModal__content h2 {
+  .neatpawCover:is([data-project="7"], [data-project="9"]) .projectModal__content h2 {
     font-size: 46px;
   }
 }
