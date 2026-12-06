@@ -339,6 +339,17 @@ export const projectPortfolios = {
       '电饭煲储米与储水部件细节',
       '顶部操作区与抽屉细节',
     ],
+    photos: [
+      '团队在草图墙旁讨论与绘制方案',
+      { description: '在展板上绘制电饭煲草图', width: 2275, height: 1279 },
+      { description: '展板上的产品造型草图特写', width: 1080, height: 608 },
+      '团队在工作室查看设计资料',
+      '成员围绕长桌交流设计方案',
+      { description: '在展板上张贴产品草图', width: 2275, height: 1279 },
+      '从工作台另一侧记录团队协作',
+    ],
+    photoWidth: 1706,
+    photoHeight: 1279,
   },
   15: {
     assetPath: '/project-16',
