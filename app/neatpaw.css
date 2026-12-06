@@ -62,7 +62,7 @@
   letter-spacing: 0;
 }
 
-.neatpawCover:is([data-project="15"], [data-project="16"]) .projectModal__content h2 {
+.neatpawCover:is([data-project="15"], [data-project="16"], [data-project="19"]) .projectModal__content h2 {
   text-wrap: balance;
 }
 
@@ -175,7 +175,11 @@
   background: #dedede;
 }
 
-.neatpawCover[data-project="16"] .projectModal__media img {
+.neatpawCover[data-project="19"] .projectModal__media {
+  background: #c5c9d0;
+}
+
+.neatpawCover:is([data-project="16"], [data-project="19"]) .projectModal__media img {
   object-fit: contain;
 }
 

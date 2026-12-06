@@ -328,6 +328,38 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  18: {
+    assetPath: '/project-19',
+    pageDirectory: 'pages',
+    pages: [
+      'NOMAD 单兵摄影师行李系统',
+      '单人摄影出行的场景与设计背景',
+      '摄影师用户画像',
+      '行李系统的概念草图',
+      '造型与材质意向',
+      '行李系统的设计定位',
+      '行李箱与器材箱的组合展示',
+      '三层收纳结构',
+      '前侧收纳区的开启方式',
+      '箱体连接处的卡扣细节',
+      '箱体分离与连接结构',
+      '器材箱与行李箱的分离状态',
+      '拉链与锁具特写',
+      '行李箱脚轮特写',
+      '打开的摄影器材收纳箱',
+      '行李箱内部的分区收纳',
+    ],
+    photos: [
+      '团队围坐在工作室长桌旁',
+      '在草图墙旁讨论与绘制方案',
+      { description: '在草图墙上绘制产品方案', width: 2275, height: 1279 },
+      { description: '在展板上张贴设计草图', width: 2275, height: 1279 },
+      '从工作台另一侧记录小组讨论',
+      '团队在工作室查看电脑上的设计资料',
+    ],
+    photoWidth: 1706,
+    photoHeight: 1279,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
