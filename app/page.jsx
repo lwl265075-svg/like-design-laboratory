@@ -629,12 +629,14 @@ function ProjectCard({ project, index, onOpen }) {
   const open = (event) => onOpen(project, index, event.currentTarget)
   return (
     <article className="projectCard js-project-card">
-      <button className="projectCard__hit" type="button" onClick={open} aria-label={`查看 ${project.title} 项目`} />
-      <div className="projectCard__visual">
-        <img src={project.cardImage ?? project.image} alt={`${project.title} 项目图`} width="1600" height="900" loading={index > 3 ? 'lazy' : 'eager'} />
-        <span className="projectCard__index">{String(index + 1).padStart(2, '0')}</span>
-        <span className="projectCard__view">{index < 2 || projectPortfolios[index] ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
-      </div>
+      <button className="projectCard__hit" type="button" onClick={open} aria-label={`查看 ${project.title} 项目`}>
+        <span className="projectCard__visual">
+          <img src={project.cardImage ?? project.image} alt={`${project.title} 项目图`} width="1600" height="900" loading={index > 3 ? 'lazy' : 'eager'} />
+          <span className="projectCard__index">{String(index + 1).padStart(2, '0')}</span>
+          <span className="projectCard__view">{index < 2 || projectPortfolios[index] ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
+          <span className="projectCard__watermark">【原创声明丨禁止盗用】</span>
+        </span>
+      </button>
       <div className="projectCard__body">
         <div className="projectCard__heading">
           <div><p>{project.type}</p><h3>{project.title}</h3></div>
