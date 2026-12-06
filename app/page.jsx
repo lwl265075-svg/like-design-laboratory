@@ -376,6 +376,7 @@ function projectFromHash() {
   if (window.location.hash === '#project-10') return 10
   if (window.location.hash === '#project-11') return 11
   if (window.location.hash === '#project-12') return 12
+  if (window.location.hash === '#project-15') return 15
   return null
 }
 

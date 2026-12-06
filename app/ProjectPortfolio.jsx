@@ -249,6 +249,26 @@ export const projectPortfolios = {
       '设计总结',
     ],
   },
+  14: {
+    assetPath: '/project-15',
+    pageDirectory: 'pages',
+    pages: [
+      'miro 免淘米自动电饭煲',
+      '自动电饭煲的设计背景',
+      '电饭煲竞品分析',
+      '用户旅程图',
+      '用户画像与烹饪需求',
+      '产品造型意向与参考',
+      '产品设计定义',
+      '产品造型草图与模型',
+      '电饭煲正面渲染',
+      '电饭煲底部与侧面渲染',
+      '打开的盛饭抽屉与顶部控制面板',
+      { description: '电饭煲顶部的蒸汽出口特写', width: 2880, height: 1785 },
+      '电饭煲储米与储水部件细节',
+      '顶部操作区与抽屉细节',
+    ],
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
@@ -285,15 +305,19 @@ export default function ProjectPortfolio({ portfolio }) {
   return (
     <>
       {Demo && <Demo />}
-      {pages.map((description, index) => (
-        <figure className="neatpawPage" key={description}>
-          <picture className="neatpawPage__visual">
-            <source media="(max-width: 760px)" srcSet={`${pagePath}/${index + 1}-small.webp`} />
-            <img src={`${pagePath}/${index + 1}.webp`} alt={description} width="2880" height="1620" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-          </picture>
-          <figcaption className="neatpawPage__number">{String(index + 1).padStart(2, '0')} / {String(pages.length).padStart(2, '0')}</figcaption>
-        </figure>
-      ))}
+      {pages.map((page, index) => {
+        const { description, width = 2880, height = 1620 } =
+          typeof page === 'string' ? { description: page } : page
+        return (
+          <figure className="neatpawPage" key={description}>
+            <picture className="neatpawPage__visual">
+              <source media="(max-width: 760px)" srcSet={`${pagePath}/${index + 1}-small.webp`} />
+              <img src={`${pagePath}/${index + 1}.webp`} alt={description} width={width} height={height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </picture>
+            <figcaption className="neatpawPage__number">{String(index + 1).padStart(2, '0')} / {String(pages.length).padStart(2, '0')}</figcaption>
+          </figure>
+        )
+      })}
       {photos?.length > 0 && (
         <section className="neatpawProcess" ref={processRef} aria-labelledby="neatpaw-process-title">
           <h3 id="neatpaw-process-title">设计过程剪影</h3>
