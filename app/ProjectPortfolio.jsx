@@ -510,6 +510,46 @@ export const projectPortfolios = {
       '智能引路的使用场景分镜',
     ],
   },
+  24: {
+    assetPath: '/project-25',
+    pageDirectory: 'pages',
+    pages: [
+      'OceanFun 智能全脸浮潜面罩与水下场景',
+      '面罩功能与水下拍摄体验',
+      '水下定位与同伴位置提示',
+      '三款面罩外观与部件细节',
+      '海洋生物识别与水下提示界面',
+      '面罩功能与浮潜使用场景总览',
+    ],
+  },
+  25: {
+    assetPath: '/project-26',
+    pageDirectory: 'pages',
+    pageWidth: 2000,
+    pageHeight: 1124,
+    pages: [
+      'CompoSeq 社区厨余堆肥站主视觉',
+      { description: '堆肥站在社区街道上的摆放场景', width: 1820, height: 1024 },
+      { description: '居民在堆肥站前操作设备', width: 1448, height: 928 },
+      { description: '向堆肥站投放厨余', width: 1672, height: 2508 },
+      { description: '从设备收取兑换代币', width: 2110, height: 1332 },
+      { description: '取用堆肥为植物添土', width: 1314, height: 998 },
+      { description: '代币出口与机身细节', width: 1493, height: 839 },
+      '打开的圆形交互面板与投放口',
+      { description: '堆肥站底部结构特写', width: 674, height: 953 },
+      { description: '打开的堆肥收集仓', width: 2730, height: 1535 },
+    ],
+    photos: [
+      '团队在设计展板前交流',
+      '在电脑旁整理作品资料',
+      '从工作台上方记录团队讨论',
+      '工作室内的协作现场',
+      '团队围绕电脑推进设计',
+      '在展板前交流设计方案',
+    ],
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {

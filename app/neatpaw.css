@@ -62,7 +62,7 @@
   letter-spacing: 0;
 }
 
-.neatpawCover:is([data-project="14"], [data-project="15"], [data-project="16"], [data-project="19"]) .projectModal__content h2 {
+.neatpawCover:is([data-project="14"], [data-project="15"], [data-project="16"], [data-project="19"], [data-project="25"], [data-project="26"]) .projectModal__content h2 {
   text-wrap: balance;
 }
 
@@ -188,7 +188,7 @@
 }
 
 @media (1000px < width <= 1280px) {
-  .neatpawCover:is([data-project="7"], [data-project="9"], [data-project="12"]) .projectModal__content h2 {
+  .neatpawCover:is([data-project="7"], [data-project="9"], [data-project="12"], [data-project="25"], [data-project="26"]) .projectModal__content h2 {
     font-size: 46px;
   }
 }
