@@ -412,17 +412,7 @@ function BrandIntro({ onComplete }) {
   const rootRef = useRef(null)
   const mediaRef = useRef(null)
   const hasFinishedRef = useRef(false)
-  const [isMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches)
-
-  const startPlayback = useCallback(() => {
-    const video = mediaRef.current
-    if (!video || video.tagName !== 'VIDEO' || hasFinishedRef.current) return
-
-    video.muted = true
-    video.defaultMuted = true
-    video.setAttribute('muted', '')
-    video.play().catch(() => {})
-  }, [])
+  const [animationLoaded, setAnimationLoaded] = useState(false)
 
   const finish = useCallback(() => {
     if (hasFinishedRef.current) return
@@ -438,60 +428,26 @@ function BrandIntro({ onComplete }) {
   }, [onComplete])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const timeoutId = window.setTimeout(finish, 220)
-      return () => window.clearTimeout(timeoutId)
-    }
-
-    if (isMobile) {
-      const mobileAnimationId = window.setTimeout(finish, 4086)
-      return () => window.clearTimeout(mobileAnimationId)
-    }
-
-    const retryOnVisible = () => {
-      if (document.visibilityState === 'visible') startPlayback()
-    }
-    const animationFrameId = window.requestAnimationFrame(startPlayback)
-    window.addEventListener('pageshow', startPlayback)
-    document.addEventListener('visibilitychange', retryOnVisible)
-    document.addEventListener('touchstart', startPlayback, { once: true, passive: true })
-    const fallbackId = window.setTimeout(finish, 5000)
-
-    return () => {
-      window.cancelAnimationFrame(animationFrameId)
-      window.clearTimeout(fallbackId)
-      window.removeEventListener('pageshow', startPlayback)
-      document.removeEventListener('visibilitychange', retryOnVisible)
-      document.removeEventListener('touchstart', startPlayback)
-    }
-  }, [finish, isMobile, startPlayback])
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Animated images do not emit an ended event.
+    const timeout = window.setTimeout(finish, reduceMotion ? 220 : animationLoaded ? 2700 : 5000)
+    return () => window.clearTimeout(timeout)
+  }, [animationLoaded, finish])
 
   return (
     <section className="brandIntro" ref={rootRef} aria-label="来点设计实验室品牌开场">
-      {isMobile ? (
-        <img
-          className="brandIntro__mobileAnimation"
-          ref={mediaRef}
-          src="/assets/brand-intro-mobile.gif"
-          alt="来点设计实验室 Logo 动画"
-          width="720"
-          height="405"
-        />
-      ) : (
-        <video
-          className="brandIntro__video"
-          ref={mediaRef}
-          src="/assets/brand-intro.mp4"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          onLoadedData={startPlayback}
-          onCanPlay={startPlayback}
-          onEnded={finish}
-          aria-label="来点设计实验室 Logo 动画"
-        />
-      )}
+      <img
+        className="brandIntro__animation"
+        ref={mediaRef}
+        src="/assets/brand-intro-1-5x.webp"
+        alt="来点设计实验室 Logo 动画"
+        width="1440"
+        height="810"
+        fetchPriority="high"
+        draggable={false}
+        onLoad={() => setAnimationLoaded(true)}
+        onError={finish}
+      />
       <button className="brandIntro__skip" type="button" onClick={finish}>SKIP <span>↗</span></button>
       <span className="brandIntro__edition">LIKE.DESIGN / 2026</span>
     </section>

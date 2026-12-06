@@ -130,8 +130,7 @@ a:focus-visible,
   background: #000;
 }
 
-.brandIntro__video,
-.brandIntro__mobileAnimation {
+.brandIntro__animation {
   display: block;
   width: min(74vw, 980px);
   max-height: 72vh;
