@@ -269,11 +269,29 @@ export const projectPortfolios = {
       '顶部操作区与抽屉细节',
     ],
   },
+  15: {
+    assetPath: '/project-16',
+    pageDirectory: 'pages',
+    pageWidth: 3064,
+    pageHeight: 1440,
+    pages: [
+      'LNM×NIV 冬日通勤高效融冰设备',
+      '冬季车辆结冰的使用场景与调研',
+      '用户观察与融冰工具对比',
+      '融冰设备的造型与结构推演',
+      '手持设备融化车窗冰层',
+      '车窗、门把手与后视镜的融冰场景',
+      '车身不同部位的使用方式与产品配色',
+      '融冰设备的部件爆炸图',
+      '样机测试与产品细节',
+      '冬日通勤融冰流程分镜',
+    ],
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
   const processRef = useRef(null)
-  const { assetPath, pageDirectory, pages, photos, photoWidth, photoHeight, demo: Demo } = portfolio
+  const { assetPath, pageDirectory, pages, pageWidth = 2880, pageHeight = 1620, photos, photoWidth, photoHeight, demo: Demo } = portfolio
   const pagePath = `${assetPath}/${pageDirectory}`
 
   useGSAP(() => {
@@ -306,7 +324,7 @@ export default function ProjectPortfolio({ portfolio }) {
     <>
       {Demo && <Demo />}
       {pages.map((page, index) => {
-        const { description, width = 2880, height = 1620 } =
+        const { description, width = pageWidth, height = pageHeight } =
           typeof page === 'string' ? { description: page } : page
         return (
           <figure className="neatpawPage" key={description}>
