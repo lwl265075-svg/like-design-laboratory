@@ -480,6 +480,36 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  22: {
+    assetPath: '/project-23',
+    pageDirectory: 'pages',
+    pages: [
+      { description: 'MoxiLife 电子艾灸仪整体与背面', width: 1011, height: 668 },
+      { description: '艾灸仪局部形态渲染', width: 1014, height: 670 },
+      { description: '产品灵感、形态草图与配色', width: 1085, height: 612 },
+      { description: '艾灸模块的零部件结构', width: 1323, height: 459 },
+      { description: '穿戴主体与连接带结构', width: 1274, height: 655 },
+      { description: '艾灸模块的部件爆炸图', width: 955, height: 631 },
+      { description: '佩戴与操作流程分镜', width: 1107, height: 663 },
+    ],
+  },
+  23: {
+    assetPath: '/project-24',
+    pageDirectory: 'pages',
+    pageWidth: 3064,
+    pageHeight: 1440,
+    pages: [
+      'Luune 智能引路设备主视觉',
+      '无障碍出行场景与问题调研',
+      '引路设备的概念草图',
+      '设备佩戴状态与设计说明',
+      '产品功能与街道使用场景',
+      '机身细节与交互结构',
+      '出行路线与交互场景',
+      '夜间佩戴与灯光效果',
+      '智能引路的使用场景分镜',
+    ],
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
