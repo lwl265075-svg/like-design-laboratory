@@ -550,6 +550,22 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  26: {
+    assetPath: '/project-27',
+    pageDirectory: 'pages',
+    pageWidth: 3064,
+    pageHeight: 1440,
+    pages: [
+      'Legooor 模块化行李滑板车主视觉',
+      '短途通勤与携带行李的场景调研',
+      '模块化行李滑板车的造型草图',
+      '在城市街道骑行的产品场景',
+      '行李模块与城市出行场景',
+      '滑板车轮组、拉杆与模块细节',
+      '骑行视角与夜间出行场景',
+      '拖行与骑行模式的使用分镜',
+    ],
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {

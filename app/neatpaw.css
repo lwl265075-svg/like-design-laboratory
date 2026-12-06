@@ -62,7 +62,7 @@
   letter-spacing: 0;
 }
 
-.neatpawCover:is([data-project="14"], [data-project="15"], [data-project="16"], [data-project="19"], [data-project="25"], [data-project="26"]) .projectModal__content h2 {
+.neatpawCover:is([data-project="14"], [data-project="15"], [data-project="16"], [data-project="19"], [data-project="25"], [data-project="26"], [data-project="27"]) .projectModal__content h2 {
   text-wrap: balance;
 }
 
