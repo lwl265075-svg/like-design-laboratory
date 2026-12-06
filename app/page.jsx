@@ -373,6 +373,9 @@ function projectFromHash() {
   if (window.location.hash === '#project-07') return 7
   if (window.location.hash === '#project-08') return 8
   if (window.location.hash === '#project-09') return 9
+  if (window.location.hash === '#project-10') return 10
+  if (window.location.hash === '#project-11') return 11
+  if (window.location.hash === '#project-12') return 12
   return null
 }
 
@@ -653,7 +656,7 @@ function ProjectModal({ selection, onClose }) {
       <div className="projectModal__content">
         <span>PROJECT {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
         <p>{project.type}</p>
-        <h2 id="project-modal-title">{project.title}</h2>
+        <h2 id="project-modal-title">{index === 11 ? <>OUTASK+<wbr />PUBLIC</> : project.title}</h2>
         <div className="tagList">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <p className="projectModal__detail">{project.detail}</p>
         {hasStory && (

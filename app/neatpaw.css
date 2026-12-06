@@ -168,8 +168,20 @@
 }
 
 @media (1000px < width <= 1280px) {
-  .neatpawCover:is([data-project="7"], [data-project="9"]) .projectModal__content h2 {
+  .neatpawCover:is([data-project="7"], [data-project="9"], [data-project="12"]) .projectModal__content h2 {
     font-size: 46px;
+  }
+}
+
+@media (1000px < width <= 1150px) {
+  .neatpawCover[data-project="10"] .projectModal__content h2 {
+    font-size: 42px;
+  }
+}
+
+@media (1150px < width <= 1400px) {
+  .neatpawCover[data-project="10"] .projectModal__content h2 {
+    font-size: 48px;
   }
 }
 
