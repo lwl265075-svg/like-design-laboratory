@@ -519,7 +519,6 @@ a:focus-visible,
   display: grid;
   grid-template: auto 1fr / minmax(0, 1fr);
   min-width: 0;
-  cursor: pointer;
 }
 
 .projectCard__hit {
@@ -527,7 +526,6 @@ a:focus-visible,
   padding: 0;
   background: transparent;
   text-align: start;
-  cursor: pointer;
 }
 
 /* Keep the text area clickable without extending the cover's hover area. */
