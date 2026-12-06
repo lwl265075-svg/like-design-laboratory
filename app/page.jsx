@@ -368,6 +368,7 @@ function projectFromHash() {
   if (window.location.hash === '#project-01') return 1
   if (window.location.hash === '#project-02') return 2
   if (window.location.hash === '#project-04') return 4
+  if (window.location.hash === '#project-05') return 5
   return null
 }
 
@@ -604,7 +605,7 @@ function ProjectCard({ project, index, onOpen }) {
       <div className="projectCard__visual">
         <img src={project.cardImage ?? project.image} alt={`${project.title} 项目图`} width="1600" height="900" loading={index > 3 ? 'lazy' : 'eager'} />
         <span className="projectCard__index">{String(index + 1).padStart(2, '0')}</span>
-        <span className="projectCard__view">{index < 4 ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
+        <span className="projectCard__view">{index < 2 || projectPortfolios[index] ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
       </div>
       <div className="projectCard__body">
         <div className="projectCard__heading">
@@ -672,7 +673,7 @@ function ProjectModal({ selection, onClose }) {
 
   const keepStoryFocus = (event) => {
     if (event.key !== 'Tab') return
-    const controls = modalRef.current.querySelectorAll('.projectModal__close, .neatpawScroll, .neatpawCover__view')
+    const controls = modalRef.current.querySelectorAll('.projectModal__close, .neatpawScroll, .neatpawCover__view, .sunLightDemo__switch')
     const first = controls[0]
     const last = controls[controls.length - 1]
     if (event.shiftKey && document.activeElement === first) {
@@ -1246,7 +1247,7 @@ export default function Home() {
   const [activeProject, setActiveProject] = useState(initialProject)
   const [selection, setSelection] = useState(null)
   const portfolioOpenerRef = useRef(null)
-  const modalSelection = activeProject === 4 ? { project: projects[3], index: 3 } : selection
+  const modalSelection = activeProject >= 4 ? { project: projects[activeProject - 1], index: activeProject - 1 } : selection
 
   useEffect(() => {
     const handleHash = () => {
@@ -1255,7 +1256,7 @@ export default function Home() {
       if (project) {
         setSelection(null)
         setIntroComplete(true)
-        if (project !== 4) window.scrollTo(0, 0)
+        if (project < 4) window.scrollTo(0, 0)
       }
     }
     window.addEventListener('hashchange', handleHash)
@@ -1277,11 +1278,12 @@ export default function Home() {
 
   const closeModal = useCallback(() => {
     setSelection(null)
-    if (window.location.hash === '#project-04') {
+    const linkedProject = projectFromHash()
+    if (linkedProject >= 4) {
       window.history.replaceState({}, '', '#projects')
       setActiveProject(null)
       requestAnimationFrame(() => {
-        const opener = document.querySelectorAll('.projectCard__hit')[3]
+        const opener = document.querySelectorAll('.projectCard__hit')[linkedProject - 1]
         opener?.closest('.projectCard')?.scrollIntoView({ block: 'center', behavior: 'instant' })
         opener?.focus({ preventScroll: true })
       })

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import SunLightDemo from './SunLightDemo'
 import './neatpaw.css'
 
 const neatpawPages = [
@@ -58,11 +59,32 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  4: {
+    assetPath: '/project-05',
+    pageDirectory: 'pages',
+    demo: SunLightDemo,
+    pages: [
+      '向阳灯的闭合与展开形态',
+      '项目背景、竞品分析与设计流程',
+      '设计灵感与形态草图',
+      '儿童睡眠陪伴场景',
+      '产品细节与样机测试',
+      '结构爆炸图与开合形态',
+      '手持向阳灯的使用状态',
+      '使用情境故事板',
+      '模型制作与测试',
+      '色彩与材质方案',
+      '产品包装与配件',
+    ],
+    photos: Array.from({ length: 6 }, (_, index) => `向阳灯设计过程照片 ${index + 1}`),
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
   const processRef = useRef(null)
-  const { assetPath, pageDirectory, pages, photos, photoWidth, photoHeight } = portfolio
+  const { assetPath, pageDirectory, pages, photos, photoWidth, photoHeight, demo: Demo } = portfolio
   const pagePath = `${assetPath}/${pageDirectory}`
 
   useGSAP(() => {
@@ -91,6 +113,7 @@ export default function ProjectPortfolio({ portfolio }) {
 
   return (
     <>
+      {Demo && <Demo />}
       {pages.map((description, index) => (
         <figure className="neatpawPage" key={description}>
           <picture className="neatpawPage__visual">
