@@ -287,6 +287,25 @@ export const projectPortfolios = {
       '冬日通勤融冰流程分镜',
     ],
   },
+  16: {
+    assetPath: '/project-17',
+    pageDirectory: 'pages',
+    pages: [
+      'Aquavad 便捷式负压口腔清洁设备',
+      '口腔清洁产品对比',
+      '形态、材质与结构参考',
+      '面向老年用户的口腔清洁设计说明',
+      '展开状态下的产品全貌',
+      '机身背面与刷头角度',
+      '透明液仓与手绳细节',
+      '保护盖与机身顶部接口',
+      '刷头与机身顶部',
+      '刷头刷毛与吸入口细节',
+      '顶部接口与可拆卸盖',
+      '机身电源键与操作区',
+      '收纳、开盖与使用状态对比',
+    ],
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
