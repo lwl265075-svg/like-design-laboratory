@@ -896,10 +896,16 @@ function ContactSection() {
           <div><dt>刘老师</dt><dd><a href="tel:15711858152">157 1185 8152</a>（微信同号）</dd></div>
         </dl>
       </div>
-      <figure className="contactSection__card">
-        <img src="/assets/contact-card.webp" alt="来点设计实验室微信二维码与联系信息" width="1198" height="1400" loading="lazy" />
-        <figcaption>SCAN TO ADD WECHAT / 扫码添加微信</figcaption>
-      </figure>
+      <div className="contactSection__wechat">
+        <figure className="contactSection__card">
+          <img src="/assets/contact-card.webp" alt="来点设计实验室微信二维码与联系信息" width="1198" height="1400" loading="lazy" />
+          <figcaption>SCAN TO ADD WECHAT / 扫码添加微信</figcaption>
+        </figure>
+        <figure className="contactSection__official">
+          <img src="/assets/wechat-official-account.png" alt="来点设计实验室微信公众号二维码" width="258" height="258" loading="lazy" />
+          <figcaption>来点设计实验室公众号</figcaption>
+        </figure>
+      </div>
       <footer className="contactSection__footer">
         <img src="/assets/brand-logo.png" alt="来点设计实验室" width="500" height="180" />
         <span>© 2026 LIKE.DESIGN LABORATORY</span>

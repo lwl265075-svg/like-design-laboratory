@@ -1532,8 +1532,11 @@ html:has(.filmDialog[open]) .customCursor {
   position: relative;
 }
 
-.contactSection__card {
+.contactSection__wechat {
   align-self: center;
+}
+
+.contactSection__card {
   margin: 0;
 }
 
@@ -1553,6 +1556,23 @@ html:has(.filmDialog[open]) .customCursor {
   font-size: 8px;
   letter-spacing: 0.12em;
   text-align: center;
+}
+
+.contactSection__official {
+  margin: 34px 0 0;
+  text-align: center;
+}
+
+.contactSection__official img {
+  width: 128px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.contactSection__official figcaption {
+  margin-top: 10px;
+  color: #383836;
+  font-size: 13px;
 }
 
 .contactSection__footer {
