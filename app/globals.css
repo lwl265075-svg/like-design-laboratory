@@ -570,7 +570,7 @@ a:focus-visible,
   position: absolute;
   inset: 0;
   content: "";
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.06);
   opacity: 0;
   transition: opacity 380ms ease;
 }
