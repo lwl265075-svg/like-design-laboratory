@@ -236,23 +236,29 @@ const featuredProjects = [
     detail: '将传统艾灸体验转化为适配多种生活场景的现代康养产品，以灵活穿戴与模块化灸疗提升日常使用的便捷性。',
   },
 ]
-const awardImages = Array.from({ length: 56 }, (_, index) => {
+const awardArchiveCaptions = {
+  56: 'GUIDC 获奖现场合影',
+  69: '多份获奖证书陈列',
+  71: '获奖奖杯和证书现场',
+  77: '铜奖证书与奖杯陈列',
+}
+const awardImages = Array.from({ length: 77 }, (_, index) => {
   const awardNumber = index + 1
-  const extension = awardNumber >= 52 ? 'png' : 'webp'
+  const extension = awardNumber >= 52 && awardNumber <= 56 ? 'png' : 'webp'
 
   return {
     index: awardNumber,
     src: `/assets/awards/award-${String(awardNumber).padStart(2, '0')}.${extension}`,
+    alt: awardArchiveCaptions[awardNumber] ?? `来点设计实验室获奖证书 ${awardNumber}`,
   }
 })
-const portraitAwardImages = awardImages.filter(({ index }) => index <= 10 || (index >= 17 && index <= 31) || index === 52)
-const landscapeAwardImages = awardImages.filter(({ index }) => (index >= 11 && index <= 16) || [53, 54].includes(index))
-const addedPortraitAwardImages = awardImages.filter(({ index }) =>
-  [34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 55].includes(index),
-)
-const addedLandscapeAwardImages = awardImages.filter(({ index }) =>
-  [32, 33, 35, 48, 49, 50, 51, 56].includes(index),
-)
+const landscapeAwardNumbers = new Set([
+  11, 12, 13, 14, 15, 16, 32, 33, 35, 48, 49, 50, 51, 53, 54, 56, 69, 70, 71, 77,
+])
+const awardGroups = [
+  { layout: 'portrait', label: '竖版奖项档案', width: 1100, height: 1500, images: awardImages.filter(({ index }) => !landscapeAwardNumbers.has(index)) },
+  { layout: 'landscape', label: '横版奖项档案', width: 1500, height: 1060, images: awardImages.filter(({ index }) => landscapeAwardNumbers.has(index)) },
+]
 
 const ignifierStages = [
   {
@@ -846,38 +852,20 @@ function AwardsGallery() {
             <img src="/assets/awards-ceremony-02-v2.webp" alt="来点设计实验室 Better Design Award 获奖奖杯" width="1279" height="1706" loading="lazy" />
             <figcaption><strong>BETTER DESIGN AWARD</strong><span>BETTER DESIGN / BETTER FUTURE</span></figcaption>
           </figure>
-          <div className="certificateGrid certificateGrid--portrait" aria-label="竖版获奖证书滚动画廊">
-            {portraitAwardImages.map(({ src, index }) => (
-              <figure className="certificateCard" key={src}>
-                <img src={src} alt={`来点设计实验室获奖证书 ${index}`} width="1100" height="1500" loading="lazy" />
-                <figcaption><span>{String(index).padStart(2, '0')}</span><span>AWARD ARCHIVE</span></figcaption>
-              </figure>
-            ))}
+          <div className="awardSceneStack" role="group" aria-label="工作室奖项陈列">
+            <img src="/assets/awards-studio-display-01.webp" alt="来点设计实验室奖状墙与奖杯陈列" width="1800" height="1350" loading="lazy" />
+            <img src="/assets/awards-studio-display-02.webp" alt="来点设计实验室奖杯与证书展示近景" width="1800" height="1350" loading="lazy" />
           </div>
-          <div className="certificateGrid certificateGrid--landscape" aria-label="横版获奖证书滚动画廊">
-            {landscapeAwardImages.map(({ src, index }) => (
-              <figure className="certificateCard certificateCard--landscape" key={src}>
-                <img src={src} alt={`来点设计实验室获奖证书 ${index}`} width="1500" height="1060" loading="lazy" />
-                <figcaption><span>{String(index).padStart(2, '0')}</span><span>AWARD ARCHIVE</span></figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="certificateGrid certificateGrid--portrait" aria-label="新增竖版获奖证书滚动画廊">
-            {addedPortraitAwardImages.map(({ src, index }) => (
-              <figure className="certificateCard" key={src}>
-                <img src={src} alt={`来点设计实验室获奖证书 ${index}`} width="1100" height="1500" loading="lazy" />
-                <figcaption><span>{String(index).padStart(2, '0')}</span><span>AWARD ARCHIVE</span></figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="certificateGrid certificateGrid--landscape" aria-label="新增横版获奖证书滚动画廊">
-            {addedLandscapeAwardImages.map(({ src, index }) => (
-              <figure className="certificateCard certificateCard--landscape" key={src}>
-                <img src={src} alt={`来点设计实验室获奖证书 ${index}`} width="1500" height="1060" loading="lazy" />
-                <figcaption><span>{String(index).padStart(2, '0')}</span><span>AWARD ARCHIVE</span></figcaption>
-              </figure>
-            ))}
-          </div>
+          {awardGroups.map(({ layout, label, width, height, images }) => (
+            <div className={`certificateGrid certificateGrid--${layout}`} key={layout} role="group" aria-label={label}>
+              {images.map(({ src, index, alt }) => (
+                <figure className="certificateCard" key={src}>
+                  <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+                  <figcaption><span>{String(index).padStart(2, '0')}</span><span>AWARD ARCHIVE</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
           <div className="awardsTrack__end">
             <span>{awardImages.length} / {awardImages.length}</span>
             <strong>持续实践，<br />让成果发生。</strong>
