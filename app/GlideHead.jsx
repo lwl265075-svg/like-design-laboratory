@@ -164,7 +164,7 @@ export default function GlideHead({ onReady }) {
   }, [onReady])
 
   return (
-    <div className="glideHero__product" ref={stageRef}>
+    <div className="glideHero__product" ref={stageRef} data-work-image>
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcSet={`${assetPath}/raised.webp`} />
         <img src={`${assetPath}/rest.webp`} alt="GLIDE 轻伴扫拖机器人" width="960" height="540" fetchPriority="high" />

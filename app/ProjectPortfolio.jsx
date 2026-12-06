@@ -618,7 +618,7 @@ export default function ProjectPortfolio({ portfolio }) {
           typeof page === 'string' ? { description: page } : page
         return (
           <figure className="neatpawPage" key={description}>
-            <picture className="neatpawPage__visual">
+            <picture className="neatpawPage__visual" data-work-image>
               <source media="(max-width: 760px)" srcSet={`${pagePath}/${index + 1}-small.webp`} />
               <img src={`${pagePath}/${index + 1}.webp`} alt={description} width={width} height={height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
             </picture>
@@ -634,7 +634,7 @@ export default function ProjectPortfolio({ portfolio }) {
               const { description, width = photoWidth, height = photoHeight } =
                 typeof photo === 'string' ? { description: photo } : photo
               return (
-                <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${width} / ${height}` }}>
+                <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${width} / ${height}` }} data-work-image>
                   <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width={width} height={height} loading="lazy" decoding="async" />
                 </figure>
               )

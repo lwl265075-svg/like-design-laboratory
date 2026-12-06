@@ -237,7 +237,7 @@ export default function SketchArchive() {
                 key={`${sketch.copyIndex}-${sketch.number}`}
                 aria-hidden={!isPrimarySet}
               >
-                <div className="sketchArchive__media">
+                <div className="sketchArchive__media" data-work-image>
                   <img
                     src={sketch.src}
                     alt={isPrimarySet ? `工业设计手绘作品 ${sketch.number}` : ''}

@@ -68,7 +68,7 @@ export default function DesignFilms() {
             onClick={(event) => openFilm(index, event)}
           >
             <span className="designFilm__index">{formatIndex(index)} / {film.category}</span>
-            <span className="designFilm__poster">
+            <span className="designFilm__poster" data-work-image>
               <img src={`${assets}/${film.id}.webp`} alt="" loading="lazy" decoding="async" />
               <span className="designFilm__play" aria-hidden="true"><Play size={17} fill="currentColor" /></span>
             </span>

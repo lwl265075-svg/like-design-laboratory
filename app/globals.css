@@ -33,6 +33,37 @@ body.is-modal-open {
   overflow: hidden;
 }
 
+[data-work-image] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Let the display surface receive gestures instead of the static image. */
+[data-work-image] img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.copyrightNotice {
+  position: fixed;
+  z-index: 1600;
+  top: clamp(8px, calc(var(--notice-y, 0px) + 12px), calc(100% - 46px));
+  left: clamp(100px, var(--notice-x, 0px), calc(100% - 100px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.copyrightNotice span {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 3px;
+  color: #fff;
+  background: #191c26;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 button,
 a {
   color: inherit;

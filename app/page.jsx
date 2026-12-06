@@ -561,7 +561,7 @@ function HeroCarousel({ isReady }) {
         {featuredProjects.map((project, index) => (
           <article className={`heroSlide${index === activeIndex ? ' is-active' : ''}`} key={project.title} aria-hidden={index !== activeIndex}>
             <img className="heroSlide__media" src={project.heroImage ?? project.image} alt="" width="1600" height="900" fetchPriority={index === 0 ? 'high' : 'auto'} />
-            <div className="heroSlide__wash" />
+            <div className="heroSlide__wash" data-work-image />
             <div className="heroSlide__copy">
               <span>{project.type}</span>
               <h1>{project.title}</h1>
@@ -630,7 +630,7 @@ function ProjectCard({ project, index, onOpen }) {
   return (
     <article className="projectCard js-project-card">
       <button className="projectCard__hit" type="button" onClick={open} aria-label={`查看 ${project.title} 项目`}>
-        <span className="projectCard__visual">
+        <span className="projectCard__visual" data-work-image>
           <img src={project.cardImage ?? project.image} alt={`${project.title} 项目图`} width="1600" height="900" loading={index > 3 ? 'lazy' : 'eager'} />
           <span className="projectCard__index">{String(index + 1).padStart(2, '0')}</span>
           <span className="projectCard__view">{index < 2 || projectPortfolios[index] ? 'SCROLL STORY' : 'VIEW PROJECT'} ↗</span>
@@ -675,7 +675,7 @@ function ProjectModal({ selection, onClose }) {
 
   const cover = (
     <>
-      <div className="projectModal__media"><img src={project.image} alt={`${project.title} 项目主视觉`} width="1600" height="900" /></div>
+      <div className="projectModal__media" data-work-image><img src={project.image} alt={`${project.title} 项目主视觉`} width="1600" height="900" /></div>
       <div className="projectModal__content">
         <span>PROJECT {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
         <p>{project.type}</p>
@@ -797,15 +797,15 @@ function DesignProcess() {
         <div><h2>从问题到原型，<br />让每一步都看得见。</h2><p>洞察、草图、结构验证与实物测试共同组成设计过程。我们在持续讨论与快速迭代中，寻找真正清晰的解决方案。</p></div>
       </div>
       <figure className="processPanel processPanel--primary">
-        <div className="processPanel__image"><img src="/assets/studio-process.webp" alt="来点设计实验室项目工作与设计过程拼贴" width="1620" height="761" loading="lazy" /></div>
+        <div className="processPanel__image" data-work-image><img src="/assets/studio-process.webp" alt="来点设计实验室项目工作与设计过程拼贴" width="1620" height="761" loading="lazy" /></div>
         <figcaption><span>FIELD NOTES / PROTOTYPING / CRITIQUE</span><p>真实的项目工作记录：从用户调研、需求分析、方案迭代，到模型验证与最终呈现。</p></figcaption>
       </figure>
       <figure className="processPanel processPanel--secondary">
-        <div className="processPanel__image"><img src="/assets/studio-team-v2.webp" alt="来点设计团队与工作室学员合影" width="1620" height="761" loading="lazy" /></div>
+        <div className="processPanel__image" data-work-image><img src="/assets/studio-team-v2.webp" alt="来点设计团队与工作室学员合影" width="1620" height="761" loading="lazy" /></div>
         <figcaption><span>TEAM / COLLABORATION</span><p>由产品设计师与工作室学员组成的协作团队，在真实项目里共同讨论、验证与成长。</p></figcaption>
       </figure>
       <figure className="processPanel processPanel--team-group">
-        <div className="processPanel__image"><img src="/assets/studio-team-group.webp" alt="来点设计实验室团队集体合影" width="1620" height="761" loading="lazy" /></div>
+        <div className="processPanel__image" data-work-image><img src="/assets/studio-team-group.webp" alt="来点设计实验室团队集体合影" width="1620" height="761" loading="lazy" /></div>
         <figcaption><span>LIKE.DESIGN / TOGETHER</span><p>让不同方向的判断汇聚在一起，把每一次合作变成更清晰的设计成果。</p></figcaption>
       </figure>
     </section>
@@ -847,22 +847,22 @@ function AwardsGallery() {
           <p>{awardImages.length} RECENT AWARDS · 2023—2026</p>
         </div>
         <div className="awardsTrack" ref={trackRef}>
-          <figure className="awardScene awardScene--wide">
+          <figure className="awardScene awardScene--wide" data-work-image>
             <img src="/assets/awards-ceremony-01-v2.webp" alt="来点设计实验室获奖奖杯与工作室现场" width="1279" height="1706" loading="lazy" />
             <figcaption><strong>AWARD HONORS</strong><span>DESIGN PRACTICE / STUDIO ARCHIVE</span></figcaption>
           </figure>
-          <figure className="awardScene">
+          <figure className="awardScene" data-work-image>
             <img src="/assets/awards-ceremony-02-v2.webp" alt="来点设计实验室 Better Design Award 获奖奖杯" width="1279" height="1706" loading="lazy" />
             <figcaption><strong>BETTER DESIGN AWARD</strong><span>BETTER DESIGN / BETTER FUTURE</span></figcaption>
           </figure>
-          <div className="awardSceneStack" role="group" aria-label="工作室奖项陈列">
+          <div className="awardSceneStack" data-work-image role="group" aria-label="工作室奖项陈列">
             <img src="/assets/awards-studio-display-01.webp" alt="来点设计实验室奖状墙与奖杯陈列" width="1800" height="1350" loading="lazy" />
             <img src="/assets/awards-studio-display-02.webp" alt="来点设计实验室奖杯与证书展示近景" width="1800" height="1350" loading="lazy" />
           </div>
           {awardGroups.map(({ layout, label, width, height, images }) => (
             <div className={`certificateGrid certificateGrid--${layout}`} key={layout} role="group" aria-label={label}>
               {images.map(({ src, index, alt }) => (
-                <figure className="certificateCard" key={src}>
+                <figure className="certificateCard" key={src} data-work-image>
                   <img src={src} alt={alt} width={width} height={height} loading="lazy" />
                   <figcaption><span>{String(index).padStart(2, '0')}</span><span>AWARD ARCHIVE</span></figcaption>
                 </figure>
@@ -1113,6 +1113,7 @@ function IgnifierProject({ onBack }) {
           <canvas
             ref={canvasRef}
             className="ignifierScroll__canvas"
+            data-work-image
             aria-label="IGNIFIER outdoor stove scroll animation"
           />
           <div className="ignifierScroll__vignette" aria-hidden="true" />
@@ -1170,7 +1171,7 @@ function DetailScrollStory({ storyRef, id, number, name, chapters }) {
           <h2>{chapter.title}</h2>
           <p>{chapter.english}</p>
         </aside>
-        <div className={`glideStory__media${chapter.images.length > 1 ? ' is-double' : ''}`}>
+        <div className={`glideStory__media${chapter.images.length > 1 ? ' is-double' : ''}`} data-work-image>
           {chapter.images.map((src) => <img key={src} src={src} alt={`${chapter.title}设计展示`} width="1800" height="1013" />)}
         </div>
         <div className="glideStory__caption" key={chapter.title}>
