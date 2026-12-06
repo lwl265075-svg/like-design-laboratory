@@ -708,7 +708,7 @@ a:focus-visible,
 .designFilms__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px clamp(20px, 2.4vw, 42px);
+  gap: 26px clamp(20px, 2.4vw, 42px);
 }
 
 .designFilm {
@@ -798,6 +798,11 @@ html:has(.filmDialog[open]) {
   overflow: hidden;
 }
 
+/* The native dialog sits above the site's custom cursor. */
+html:has(.filmDialog[open]) .customCursor {
+  visibility: hidden;
+}
+
 .filmDialog {
   width: min(calc(100% - 32px), 1200px, calc((100dvh - 128px) * 16 / 9));
   max-width: none;
@@ -806,10 +811,12 @@ html:has(.filmDialog[open]) {
   border: 1px solid #41413e;
   color: #f2f2ef;
   background: #161616;
+  cursor: auto;
 }
 
 .filmDialog::backdrop {
   background: rgba(16, 16, 16, 0.88);
+  cursor: auto;
 }
 
 .filmDialog__header {
@@ -870,6 +877,7 @@ html:has(.filmDialog[open]) {
 
 .filmDialog__error a {
   text-decoration: underline;
+  cursor: pointer;
 }
 
 @media (max-width: 960px) {
@@ -894,7 +902,7 @@ html:has(.filmDialog[open]) {
 
   .designFilms__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
+    gap: 24px 16px;
   }
 }
 
