@@ -9,6 +9,12 @@ const films = [
   { id: 'yingge', title: '潮舞英歌文创', category: '文化创意', duration: '1:03' },
   { id: 'yuunxi', title: 'Yuunxi 厨房制冷油烟机', category: '家用电器', duration: '0:59' },
   { id: 'kids-oral-care', title: '儿童口腔清洁', category: '儿童产品', duration: '1:34' },
+  { id: 'light-sea', title: '光海奇遇', category: '桌游设计', duration: '1:06' },
+  { id: 'pocket-park', title: '球你别管', category: '公共设施', duration: '2:02' },
+  { id: 'river-cleanup', title: '城市江面综合治理设备', category: '水域治理', duration: '0:32' },
+  { id: 'rail-luggage', title: '高铁二等座行李运输装置', category: '交通设施', duration: '3:08' },
+  { id: 'star-harbor', title: '归星港 · 宠物殡葬纪念馆', category: '空间设计', duration: '0:42' },
+  { id: 'neighborhood-hub', title: '便民小站', category: '社区服务', duration: '1:39' },
 ]
 
 const assets = '/assets/films'
