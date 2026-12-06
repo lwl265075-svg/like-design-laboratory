@@ -306,6 +306,28 @@ export const projectPortfolios = {
       '收纳、开盖与使用状态对比',
     ],
   },
+  17: {
+    assetPath: '/project-18',
+    pageDirectory: 'pages',
+    pages: [
+      'Aura 等离子美容仪主视觉',
+      '设计定位、造型参考与草图',
+      '美容仪整体形态与空间渲染',
+      '美容仪正面与背面细节',
+      '环形屏幕与机身侧面渲染',
+      '美容仪的三种配色',
+      '设备屏幕与操作界面设计',
+      '美容护理使用场景',
+    ],
+    photos: [
+      { description: '从工作台看设计工作室全景', width: 1706, height: 1279 },
+      '小组在电脑与工作台旁交流',
+      '从上方记录团队协作现场',
+      '团队在工作室查看设计方案',
+    ],
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
