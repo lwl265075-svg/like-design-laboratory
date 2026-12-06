@@ -179,7 +179,11 @@
   background: #c5c9d0;
 }
 
-.neatpawCover:is([data-project="16"], [data-project="19"]) .projectModal__media img {
+.neatpawCover[data-project="13"] .projectModal__media {
+  background: #d3d3d3;
+}
+
+.neatpawCover:is([data-project="13"], [data-project="16"], [data-project="19"]) .projectModal__media img {
   object-fit: contain;
 }
 
