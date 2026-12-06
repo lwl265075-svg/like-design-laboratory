@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import DesignFilms from './DesignFilms'
 import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
 import GlideCleanup from './GlideCleanup'
@@ -1231,6 +1232,14 @@ function HomePage({ introComplete, onIntroComplete, onOpenProject, isPortfolioOp
       )
   }, { scope: homeRef, dependencies: [introComplete], revertOnUpdate: true })
 
+  useEffect(() => {
+    if (!introComplete || window.location.hash !== '#films') return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('films')?.scrollIntoView({ behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [introComplete])
+
   return (
     <>
       {!introComplete && <BrandIntro onComplete={onIntroComplete} />}
@@ -1240,6 +1249,7 @@ function HomePage({ introComplete, onIntroComplete, onOpenProject, isPortfolioOp
         <HeroCarousel isReady={introComplete} />
         <ScrollDock isReady={introComplete} />
         <SelectedWorks onOpen={onOpenProject} />
+        <DesignFilms />
         <SketchArchive />
         <DesignProcess />
         <AwardsGallery />
