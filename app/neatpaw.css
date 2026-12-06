@@ -153,6 +153,10 @@
   .neatpawCover[data-project="7"] .projectModal__media img {
     object-position: 85% center;
   }
+
+  .neatpawCover[data-project="8"] .projectModal__media img {
+    object-position: 32% center;
+  }
 }
 
 .neatpawCover--thermo .projectModal__media {

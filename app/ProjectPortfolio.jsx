@@ -135,6 +135,21 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  7: {
+    assetPath: '/project-08',
+    pageDirectory: 'pages',
+    pages: [
+      'WARM DRYER 可烘衣取暖器',
+      '设计灵感与支架形态草图',
+      '可烘衣取暖器的整体形态与设计说明',
+      '产品局部细节与样机测试',
+      '产品结构爆炸图与不同组合形态',
+      '配套应用交互界面',
+      '使用情境分镜与产品参数',
+      '客厅里的衣物烘干场景',
+      '卧室里的夜间使用场景',
+    ],
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
@@ -143,9 +158,11 @@ export default function ProjectPortfolio({ portfolio }) {
   const pagePath = `${assetPath}/${pageDirectory}`
 
   useGSAP(() => {
+    const process = processRef.current
+    if (!process) return
+
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const process = processRef.current
       const scroller = process.closest('.neatpawScroll')
       const photos = process.querySelectorAll('.neatpawProcess__photo')
       photos.forEach((photo, index) => {
@@ -175,23 +192,25 @@ export default function ProjectPortfolio({ portfolio }) {
             <source media="(max-width: 760px)" srcSet={`${pagePath}/${index + 1}-small.webp`} />
             <img src={`${pagePath}/${index + 1}.webp`} alt={description} width="2880" height="1620" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
           </picture>
-          <figcaption className="neatpawPage__number">{String(index + 1).padStart(2, '0')} / {pages.length}</figcaption>
+          <figcaption className="neatpawPage__number">{String(index + 1).padStart(2, '0')} / {String(pages.length).padStart(2, '0')}</figcaption>
         </figure>
       ))}
-      <section className="neatpawProcess" ref={processRef} aria-labelledby="neatpaw-process-title">
-        <h3 id="neatpaw-process-title">设计过程剪影</h3>
-        <div className="neatpawProcess__grid">
-          {photos.map((photo, index) => {
-            const { description, width = photoWidth, height = photoHeight } =
-              typeof photo === 'string' ? { description: photo } : photo
-            return (
-              <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${width} / ${height}` }}>
-                <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width={width} height={height} loading="lazy" decoding="async" />
-              </figure>
-            )
-          })}
-        </div>
-      </section>
+      {photos?.length > 0 && (
+        <section className="neatpawProcess" ref={processRef} aria-labelledby="neatpaw-process-title">
+          <h3 id="neatpaw-process-title">设计过程剪影</h3>
+          <div className="neatpawProcess__grid">
+            {photos.map((photo, index) => {
+              const { description, width = photoWidth, height = photoHeight } =
+                typeof photo === 'string' ? { description: photo } : photo
+              return (
+                <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${width} / ${height}` }}>
+                  <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width={width} height={height} loading="lazy" decoding="async" />
+                </figure>
+              )
+            })}
+          </div>
+        </section>
+      )}
     </>
   )
 }
