@@ -149,6 +149,10 @@
   .neatpawCover .projectModal__media img {
     object-fit: cover;
   }
+
+  .neatpawCover[data-project="7"] .projectModal__media img {
+    object-position: 85% center;
+  }
 }
 
 .neatpawCover--thermo .projectModal__media {
@@ -157,6 +161,12 @@
 
 .neatpawCover--thermo .projectModal__media img {
   object-fit: contain;
+}
+
+@media (1000px < width <= 1280px) {
+  .neatpawCover[data-project="7"] .projectModal__content h2 {
+    font-size: 46px;
+  }
 }
 
 @media (max-width: 1000px) {

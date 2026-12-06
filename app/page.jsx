@@ -370,6 +370,7 @@ function projectFromHash() {
   if (window.location.hash === '#project-04') return 4
   if (window.location.hash === '#project-05') return 5
   if (window.location.hash === '#project-06') return 6
+  if (window.location.hash === '#project-07') return 7
   return null
 }
 
@@ -693,7 +694,7 @@ function ProjectModal({ selection, onClose }) {
         <article className="projectModal__panel projectModal__panel--neatpaw">
           {closeButton}
           <div className="neatpawScroll" ref={scrollerRef} tabIndex={0} role="region" aria-label={`${project.title} 作品集`}>
-            <section className={index === 3 ? 'neatpawCover neatpawCover--thermo' : 'neatpawCover'}>{cover}</section>
+            <section className={index === 3 ? 'neatpawCover neatpawCover--thermo' : 'neatpawCover'} data-project={index + 1}>{cover}</section>
             <ProjectPortfolio portfolio={portfolio} />
           </div>
         </article>

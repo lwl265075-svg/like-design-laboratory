@@ -107,6 +107,34 @@ export const projectPortfolios = {
     photoWidth: 1600,
     photoHeight: 1200,
   },
+  6: {
+    assetPath: '/project-07',
+    pageDirectory: 'pages',
+    pages: [
+      'Curious Explorer 儿童自然探索相机',
+      '儿童户外探索的用户调研与行为记录',
+      '设计定位、灵感与形态草图',
+      '手持相机在草地上探索的场景',
+      '自然探索相机的静物渲染',
+      '手柄旋转与不同使用形态',
+      '机身拨轮与按键细节',
+      '相机镜头与展开的手柄',
+      '自然探索相机交互界面设计',
+      '模型制作、装配与结构草图',
+      '儿童在户外举起相机',
+      '儿童在花丛中使用相机',
+    ],
+    photos: [
+      '设计工作室全景',
+      '团队在工作台上查阅设计资料',
+      { description: '展板上的彩色调研便签', width: 1200, height: 1600 },
+      '团队在展板前整理便签',
+      '工作台上的参考图与手绘草图',
+      '团队围绕便签展板交流',
+    ],
+    photoWidth: 1600,
+    photoHeight: 1200,
+  },
 }
 
 export default function ProjectPortfolio({ portfolio }) {
@@ -153,11 +181,15 @@ export default function ProjectPortfolio({ portfolio }) {
       <section className="neatpawProcess" ref={processRef} aria-labelledby="neatpaw-process-title">
         <h3 id="neatpaw-process-title">设计过程剪影</h3>
         <div className="neatpawProcess__grid">
-          {photos.map((description, index) => (
-            <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${photoWidth} / ${photoHeight}` }}>
-              <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width={photoWidth} height={photoHeight} loading="lazy" decoding="async" />
-            </figure>
-          ))}
+          {photos.map((photo, index) => {
+            const { description, width = photoWidth, height = photoHeight } =
+              typeof photo === 'string' ? { description: photo } : photo
+            return (
+              <figure className="neatpawProcess__photo" key={description} style={{ aspectRatio: `${width} / ${height}` }}>
+                <img src={`${assetPath}/process/${index + 1}.webp`} alt={description} width={width} height={height} loading="lazy" decoding="async" />
+              </figure>
+            )
+          })}
         </div>
       </section>
     </>
