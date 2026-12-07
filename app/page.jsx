@@ -910,6 +910,7 @@ function DetailHeader({ number, onBack }) {
 
 function IgnifierProject({ onBack }) {
   const rootRef = useRef(null)
+  const sequenceEndRef = useRef(null)
   const canvasRef = useRef(null)
   const progressRef = useRef(null)
   const stageIndexRef = useRef(0)
@@ -989,9 +990,9 @@ function IgnifierProject({ onBack }) {
     const preloadFrames = async () => {
       try {
         await loadFrame(0)
-        await Promise.all(Array.from({ length: 60 }, (_, index) => index + 1).map(loadFrame))
+        await Promise.all([239, ...Array.from({ length: 60 }, (_, index) => index + 1)].map(loadFrame))
 
-        const remainingFrames = Array.from({ length: 179 }, (_, index) => index + 61)
+        const remainingFrames = Array.from({ length: 178 }, (_, index) => index + 61)
         let cursor = 0
         const workers = Array.from({ length: 10 }, async () => {
           while (cursor < remainingFrames.length && isMounted) {
@@ -1055,11 +1056,13 @@ function IgnifierProject({ onBack }) {
     const trigger = ScrollTrigger.create({
       trigger: rootRef.current,
       start: 'top top',
-      end: 'bottom bottom',
+      endTrigger: sequenceEndRef.current,
+      end: 'top bottom',
       scrub: true,
       onUpdate: (self) => update(self.progress),
+      onRefresh: (self) => update(self.progress),
     })
-    update(0)
+    update(trigger.progress)
     return () => trigger.kill()
   }, { scope: rootRef })
 
@@ -1089,6 +1092,7 @@ function IgnifierProject({ onBack }) {
           </div>
           <div className="ignifierScroll__progress" ref={progressRef} aria-hidden="true"><i /></div>
         </div>
+        <div className="ignifierScroll__sequenceEnd" ref={sequenceEndRef} aria-hidden="true" />
       </section>
       <IgnifierPortfolio onBack={onBack} />
     </main>

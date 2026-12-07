@@ -18,34 +18,48 @@ const pages = [
 ]
 const formatPage = (page) => String(page).padStart(2, '0')
 const imagePath = '/project-01/portfolio'
+const lastPage = pages.length - 1
 
 export default function IgnifierPortfolio({ onBack }) {
   const rootRef = useRef(null)
-  const toolbarRef = useRef(null)
+  const snapRef = useRef(null)
   const pageRefs = useRef([])
-  const triggerRefs = useRef([])
   const [activePage, setActivePage] = useState(0)
 
   useGSAP(() => {
     const media = gsap.matchMedia()
-    const pageTop = (page) => window.scrollY + page.getBoundingClientRect().top
-    pageRefs.current.forEach((page, index) => {
-      triggerRefs.current[index] = ScrollTrigger.create({
-        trigger: page,
-        start: () => {
-          const top = pageTop(page)
-          const normalStart = top - toolbarRef.current.offsetHeight - 20
-          // On short spreads, keep the final pages separately reachable near the end of the document.
-          const remaining = pageTop(pageRefs.current.at(-1)) - top
-          const endStart = ScrollTrigger.maxScroll(window) - remaining * 0.45 - 2
-          return Math.min(normalStart, endStart)
+    media.add({ all: 'all', motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
+      const snapInDirection = ScrollTrigger.snapDirectional(1 / lastPage)
+      let enteredPortfolio = false
+      const syncPage = ({ progress }) => setActivePage(Math.round(progress * lastPage))
+      snapRef.current = ScrollTrigger.create({
+        trigger: rootRef.current,
+        start: 'top top',
+        end: 'max',
+        onUpdate: syncPage,
+        onRefresh: syncPage,
+        onEnter: (trigger) => {
+          if (trigger.scroll() - trigger.start < 0.5) enteredPortfolio = true
         },
-        onEnter: () => setActivePage(index),
-        onLeaveBack: () => setActivePage(Math.max(index - 1, 0)),
+        onLeaveBack: (trigger) => {
+          if (trigger.scroll() < trigger.start - 1) enteredPortfolio = false
+        },
+        onSnapComplete: () => { enteredPortfolio = true },
+        snap: {
+          snapTo: (progress, trigger) => {
+            // First land on the cover when scrolling out of the animation.
+            if (!enteredPortfolio && progress < 0.5 / lastPage) return 0
+            return snapInDirection(progress, trigger.direction)
+          },
+          inertia: false,
+          delay: 0.12,
+          duration: conditions.motion ? { min: 0.24, max: 0.48 } : 0.01,
+          ease: 'power2.out',
+        },
       })
-    })
+      syncPage(snapRef.current)
+      if (!conditions.motion) return
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
       pageRefs.current.forEach((page) => {
         gsap.from(page.querySelector('.ignifierPortfolio__visual'), {
           y: 24,
@@ -59,15 +73,16 @@ export default function IgnifierPortfolio({ onBack }) {
   }, { scope: rootRef })
 
   function goToPage(index) {
-    const trigger = triggerRefs.current[index]
-    if (!trigger) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: trigger.start + 2, behavior: reduceMotion ? 'instant' : 'smooth' })
+    const trigger = snapRef.current
+    if (!trigger || index < 0 || index > lastPage) return
+    trigger.getTween(true)?.kill?.()
+    const top = gsap.utils.interpolate(trigger.start, trigger.end, index / lastPage)
+    window.scrollTo({ top, behavior: 'instant' })
   }
 
   return (
     <section className="ignifierPortfolio" aria-labelledby="ignifier-portfolio-title" ref={rootRef}>
-      <header className="ignifierPortfolio__toolbar" ref={toolbarRef}>
+      <header className="ignifierPortfolio__toolbar">
         <div className="ignifierPortfolio__toolbarInner">
           <button className="ignifierPortfolio__button ignifierPortfolio__back" type="button" aria-label="返回精选项目" title="返回精选项目" onClick={onBack}>
             <ArrowLeft size={17} aria-hidden="true" />
