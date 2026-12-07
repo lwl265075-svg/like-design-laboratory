@@ -1896,7 +1896,7 @@ html:has(.filmDialog[open]) .customCursor {
 }
 
 .ignifierScroll__copy--5 {
-  bottom: max(68px, 8vh);
+  bottom: max(52px, 6vh);
   left: 50%;
   width: min(420px, calc(100vw - 48px));
   text-align: center;
@@ -2659,11 +2659,11 @@ html:has(.filmDialog[open]) .customCursor {
   }
 
   .ignifierScroll__copy--5 {
-    bottom: 58px;
+    bottom: 42px;
   }
 
   .ignifierScroll__copy h1,
-  .ignifierScroll__copy:not(.ignifierScroll__copy--0) h1 {
+  .ignifierScroll__copy:not(.ignifierScroll__copy--0, .ignifierScroll__copy--5) h1 {
     font-size: clamp(30px, 10vw, 42px);
   }
 

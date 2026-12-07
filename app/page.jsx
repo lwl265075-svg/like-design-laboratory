@@ -301,7 +301,7 @@ const ignifierStages = [
   {
     at: 0.94,
     eyebrow: 'IGNIFIER / YUUYE',
-    title: '露营野炊，\n自由不设限制。',
+    title: '露营野炊，自由不设限制。',
     subtitle: 'DESIGNED FOR THE OPEN AIR',
     copy: '从紧凑收纳到稳定展开，让一次点火成为进入自然的开始。',
   },
