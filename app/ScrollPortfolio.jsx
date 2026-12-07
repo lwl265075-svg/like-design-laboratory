@@ -1,36 +1,27 @@
-import { useRef, useState } from 'react'
+import { useImperativeHandle, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
-const pages = [
-  '作品封面',
-  '调研与使用场景',
-  '草图推演',
-  '产品概览',
-  '产品组合',
-  '功能分析',
-  '点火与操作细节',
-  '结构细节',
-  '户外使用场景',
-  '使用步骤',
-]
 const formatPage = (page) => String(page).padStart(2, '0')
-const imagePath = '/project-01/portfolio'
-const lastPage = pages.length - 1
 
-export default function IgnifierPortfolio({ onBack }) {
+export default function ScrollPortfolio({ id, projectNumber, projectTitle, pages, onBack, ref }) {
   const rootRef = useRef(null)
   const snapRef = useRef(null)
+  const enteredRef = useRef(false)
   const pageRefs = useRef([])
   const [activePage, setActivePage] = useState(0)
+  const projectCode = formatPage(projectNumber)
+  const titleId = `project-${projectCode}-portfolio-title`
+  const imagePath = `/project-${projectCode}/portfolio`
+  const lastPage = pages.length - 1
 
   useGSAP(() => {
     const media = gsap.matchMedia()
     media.add({ all: 'all', motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
       const snapInDirection = ScrollTrigger.snapDirectional(1 / lastPage)
-      let enteredPortfolio = false
+      enteredRef.current = false
       const syncPage = ({ progress }) => setActivePage(Math.round(progress * lastPage))
       snapRef.current = ScrollTrigger.create({
         trigger: rootRef.current,
@@ -39,16 +30,16 @@ export default function IgnifierPortfolio({ onBack }) {
         onUpdate: syncPage,
         onRefresh: syncPage,
         onEnter: (trigger) => {
-          if (trigger.scroll() - trigger.start < 0.5) enteredPortfolio = true
+          if (trigger.scroll() - trigger.start < 0.5) enteredRef.current = true
         },
         onLeaveBack: (trigger) => {
-          if (trigger.scroll() < trigger.start - 1) enteredPortfolio = false
+          if (trigger.scroll() < trigger.start - 1) enteredRef.current = false
         },
-        onSnapComplete: () => { enteredPortfolio = true },
+        onSnapComplete: () => { enteredRef.current = true },
         snap: {
           snapTo: (progress, trigger) => {
             // First land on the cover when scrolling out of the animation.
-            if (!enteredPortfolio && progress < 0.5 / lastPage) return 0
+            if (!enteredRef.current && progress < 0.5 / lastPage) return 0
             return snapInDirection(progress, trigger.direction)
           },
           inertia: false,
@@ -80,16 +71,23 @@ export default function IgnifierPortfolio({ onBack }) {
     window.scrollTo({ top, behavior: 'instant' })
   }
 
+  useImperativeHandle(ref, () => ({
+    openCover() {
+      enteredRef.current = true
+      goToPage(0)
+    },
+  }))
+
   return (
-    <section className="ignifierPortfolio" aria-labelledby="ignifier-portfolio-title" ref={rootRef}>
+    <section className="ignifierPortfolio" id={id} aria-labelledby={titleId} ref={rootRef}>
       <header className="ignifierPortfolio__toolbar">
         <div className="ignifierPortfolio__toolbarInner">
           <button className="ignifierPortfolio__button ignifierPortfolio__back" type="button" aria-label="返回精选项目" title="返回精选项目" onClick={onBack}>
             <ArrowLeft size={17} aria-hidden="true" />
           </button>
           <div className="ignifierPortfolio__identity">
-            <span>PROJECT 01</span>
-            <h2 id="ignifier-portfolio-title">设计作品集</h2>
+            <span>PROJECT {projectCode}</span>
+            <h2 id={titleId}>设计作品集</h2>
           </div>
           <nav className="ignifierPortfolio__index" aria-label="作品集页码">
             {pages.map((title, index) => (
@@ -120,7 +118,7 @@ export default function IgnifierPortfolio({ onBack }) {
                   src={`${imagePath}/${number}-1280.webp`}
                   srcSet={`${imagePath}/${number}-1280.webp 1280w, ${imagePath}/${number}-2880.webp 2880w`}
                   sizes="(max-width: 760px) calc(100vw - 32px), min(89vw, 1480px)"
-                  alt={`IGNIFIER 原野作品集：${title}`}
+                  alt={`${projectTitle}作品集：${title}`}
                   width="2880"
                   height="1620"
                   loading="lazy"

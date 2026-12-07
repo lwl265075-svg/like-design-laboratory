@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import DesignFilms from './DesignFilms'
-import IgnifierPortfolio from './IgnifierPortfolio'
+import ScrollPortfolio from './ScrollPortfolio'
 import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
 import GlideCleanup from './GlideCleanup'
@@ -308,63 +308,30 @@ const ignifierStages = [
   },
 ]
 
-const glideChapters = [
-  {
-    title: '问题洞察',
-    english: 'Problem Insight',
-    summary: '多层家庭清洁存在断点，传统扫地机器人止步于平层，楼梯、转角与边缘区域仍依赖人工处理。',
-    tags: ['多层住宅', '楼梯死角', '反馈缺失'],
-    images: ['/project-02/story/page-2.webp'],
-  },
-  {
-    title: '概念定义',
-    english: 'Concept Definition',
-    summary: 'GLIDE 轻伴面向多层家庭清洁场景，通过可变结构完成台阶与复杂空间适应，并以顶部交互头建立更温和的人机沟通。',
-    tags: ['SUNWARD CARE PATH', '可变结构', '温和陪伴'],
-    images: ['/project-02/story/page-3.webp'],
-  },
-  {
-    title: '楼梯场景',
-    english: 'Stair Scenario',
-    summary: '产品通过可变支撑结构跨越阶梯边界，在台阶表面完成横向清洁与稳定移动。',
-    tags: ['阶梯跨越', '横向清洁', '稳定支撑'],
-    images: ['/project-02/story/page-4.webp'],
-  },
-  {
-    title: '结构运动系统',
-    english: 'Motion System',
-    summary: '从初始状态到翻越完成，整套动作围绕台阶适应、横扫清洁与翻越逻辑展开。',
-    tags: ['中臂提升', '横扫阶梯', '旋转双臂', '完成翻越'],
-    images: ['/project-02/story/page-5.webp'],
-  },
-  {
-    title: '移动端交互',
-    english: 'App Interaction',
-    summary: '通过移动端界面整合清洁地图、状态反馈、设备管理与陪伴互动，让用户获得更清晰的控制感。',
-    tags: ['清洁地图', '状态反馈', '设备管理', '陪伴互动'],
-    images: ['/project-02/story/page-6.webp'],
-  },
-  {
-    title: '清洁场景',
-    english: 'Cleaning Scenario',
-    summary: '面向地毯、灰尘团与复杂地面环境，产品以更灵活的形态适应多样家庭表面。',
-    tags: ['地毯清洁', '边缘覆盖', '复杂地面'],
-    images: ['/project-02/story/page-7.webp'],
-  },
-  {
-    title: '人机互动',
-    english: 'Human-Computer Interaction',
-    summary: '顶部交互头通过方向、表情与反馈建立情绪化沟通，使产品从清洁工具转向轻陪伴式家庭服务机器人。',
-    tags: ['方向反馈', '情绪表达', '轻陪伴'],
-    images: ['/project-02/story/page-8.webp'],
-  },
-  {
-    title: '表情系统',
-    english: 'Expression System',
-    summary: '通过姿态、眼神与对话气泡的组合，建立一套更亲和、更具角色感的产品表情语言。',
-    tags: ['开始干活', '你好，主人', '来抱一抱', '哇哦，真棒'],
-    images: ['/project-02/story/page-9.webp', '/project-02/story/page-10.webp'],
-  },
+const ignifierPortfolioPages = [
+  '作品封面',
+  '调研与使用场景',
+  '草图推演',
+  '产品概览',
+  '产品组合',
+  '功能分析',
+  '点火与操作细节',
+  '结构细节',
+  '户外使用场景',
+  '使用步骤',
+]
+
+const glidePortfolioPages = [
+  '作品封面',
+  '问题洞察',
+  '概念定义',
+  '楼梯清洁',
+  '结构运动系统',
+  '地毯清洁',
+  '表情与反馈',
+  '姿态展示',
+  '家庭陪伴',
+  '移动端交互',
 ]
 
 function framePath(frame) {
@@ -1094,92 +1061,37 @@ function IgnifierProject({ onBack }) {
         </div>
         <div className="ignifierScroll__sequenceEnd" ref={sequenceEndRef} aria-hidden="true" />
       </section>
-      <IgnifierPortfolio onBack={onBack} />
+      <ScrollPortfolio projectNumber={1} projectTitle="IGNIFIER 原野" pages={ignifierPortfolioPages} onBack={onBack} />
     </main>
   )
 }
 
-function DetailScrollStory({ storyRef, id, number, name, chapters }) {
-  const ringRef = useRef(null)
-  const percentRef = useRef(null)
-  const activeRef = useRef(0)
-  const [activeChapter, setActiveChapter] = useState(0)
-
-  useGSAP(() => {
-    const update = (progress) => {
-      const index = Math.min(chapters.length - 1, Math.floor(progress * chapters.length))
-      if (ringRef.current) ringRef.current.style.setProperty('--story-progress', `${Math.round(progress * 100)}%`)
-      if (percentRef.current) percentRef.current.textContent = `${Math.round(progress * 100)}%`
-      if (index !== activeRef.current) {
-        activeRef.current = index
-        setActiveChapter(index)
-      }
-    }
-    const trigger = ScrollTrigger.create({
-      trigger: storyRef.current,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: true,
-      onUpdate: (self) => update(self.progress),
-    })
-    update(trigger.progress)
-    return () => trigger.kill()
-  }, { scope: storyRef })
-
-  const chapter = chapters[activeChapter]
-  const counter = `${String(activeChapter + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`
-
-  return (
-    <section className="glideStory" id={id} ref={storyRef}>
-      <div className="glideStory__sticky">
-        <aside className="glideStory__meta">
-          <span>PROJECT {number}</span>
-          <strong>{name}</strong>
-          <em>{counter}</em>
-          <h2>{chapter.title}</h2>
-          <p>{chapter.english}</p>
-        </aside>
-        <div className={`glideStory__media${chapter.images.length > 1 ? ' is-double' : ''}`} data-work-image>
-          {chapter.images.map((src) => <img key={src} src={src} alt={`${chapter.title}设计展示`} width="1800" height="1013" />)}
-        </div>
-        <div className="glideStory__caption" key={chapter.title}>
-          <span>{chapter.english}</span>
-          <p>{chapter.summary}</p>
-          <div>{chapter.tags.map((tag) => <i key={tag}>{tag}</i>)}</div>
-        </div>
-        <div className="storyRing" ref={ringRef}>
-          <span ref={percentRef}>0%</span>
-          <small>SCROLL STORY</small>
-        </div>
-        <span className="glideStory__counter">{counter}</span>
-      </div>
-    </section>
-  )
-}
-
 function GlideProject({ onBack }) {
-  const storyRef = useRef(null)
+  const portfolioRef = useRef(null)
   const [headReady, setHeadReady] = useState(false)
   const handleHeadReady = useCallback(() => setHeadReady(true), [])
 
   return (
     <main className="detailPage detailPage--glide">
-      <DetailHeader number={2} onBack={onBack} />
-      <section className="glideHero">
-        <GlideHead onReady={handleHeadReady} />
-        <div className="glideHero__copy">
-          <span>PROJECT 02</span>
-          <h1>GLIDE 轻伴</h1>
-          <p>轻陪伴式扫拖机器人设计</p>
-          <strong>LIGHT COMPANION CLEANING ROBOT</strong>
-        </div>
-        {headReady && <GlideCleanup />}
-        <a href="#glide-story" onClick={(event) => {
-          event.preventDefault()
-          storyRef.current?.scrollIntoView()
-        }}>SCROLL TO STORY ↓</a>
-      </section>
-      <DetailScrollStory storyRef={storyRef} id="glide-story" number="02" name="GLIDE-轻伴" chapters={glideChapters} />
+      <div className="glideOpening">
+        <DetailHeader number={2} onBack={onBack} />
+        <section className="glideHero">
+          <GlideHead onReady={handleHeadReady} />
+          <div className="glideHero__copy">
+            <span>PROJECT 02</span>
+            <h1>GLIDE 轻伴</h1>
+            <p>轻陪伴式扫拖机器人设计</p>
+            <strong>LIGHT COMPANION CLEANING ROBOT</strong>
+          </div>
+          {headReady && <GlideCleanup />}
+          <a href="#glide-story" onClick={(event) => {
+            if (!portfolioRef.current) return
+            event.preventDefault()
+            portfolioRef.current.openCover()
+          }}>SCROLL TO STORY ↓</a>
+        </section>
+      </div>
+      <ScrollPortfolio ref={portfolioRef} id="glide-story" projectNumber={2} projectTitle="GLIDE 轻伴" pages={glidePortfolioPages} onBack={onBack} />
     </main>
   )
 }
