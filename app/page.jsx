@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import DesignFilms from './DesignFilms'
+import IgnifierPortfolio from './IgnifierPortfolio'
 import SketchArchive from './SketchArchive'
 import GlideHead from './GlideHead'
 import GlideCleanup from './GlideCleanup'
@@ -1089,6 +1090,7 @@ function IgnifierProject({ onBack }) {
           <div className="ignifierScroll__progress" ref={progressRef} aria-hidden="true"><i /></div>
         </div>
       </section>
+      <IgnifierPortfolio onBack={onBack} />
     </main>
   )
 }
